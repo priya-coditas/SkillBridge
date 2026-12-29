@@ -40,7 +40,7 @@ export default function ProveIt() {
               {project && <p className="text-xs text-muted">{project.verified ? `Checked ${new Date(project.verified.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}. ${project.verified.evidence}.` : repoOf(project.url) && canCheck(id) ? 'Link not checked. Edit the project to check it on GitHub.' : 'Link not checked.'}</p>}
             </div>
             <div className="mt-auto flex flex-wrap gap-2">
-              {now === 'missing' && <LinkButton variant="ghost" href={`#path/${id}`}>See courses</LinkButton>}
+              {now === 'missing' && <LinkButton variant="ghost" href={`/path/${id}`}>See courses</LinkButton>}
               <Button variant={now === 'claimed' ? 'primary' : 'ghost'} aria-label={`${proofs[id]?.testedAt ? 'Retake' : 'Take'} the ${skillName(id)} challenge`} onClick={() => setOpen({ skill: id, form: 'test' })}><ClipboardCheck className="size-4" />{proofs[id]?.testedAt ? 'Retake challenge' : 'Take challenge'}</Button>
               <Button variant="ghost" aria-label={`${project ? 'Edit' : 'Add'} ${skillName(id)} project`} onClick={() => setOpen({ skill: id, form: 'project' })}><Link2 className="size-4" />{project ? 'Edit project' : 'Add project'}</Button>
             </div>
@@ -56,7 +56,7 @@ export default function ProveIt() {
 
       <Card title="Your target role">
         <GoalPicker value={roleId} onChange={setRole} hasJob={!!jd?.skills.length} />
-        {!claimed.length && <p className="mt-3 text-sm text-warn"><a href="#careers" className="font-semibold underline">Add your resume</a> to see which skills you already claim.</p>}
+        {!claimed.length && <p className="mt-3 text-sm text-warn"><a href="/careers" className="font-semibold underline">Add your resume</a> to see which skills you already claim.</p>}
       </Card>
 
       {goal && (

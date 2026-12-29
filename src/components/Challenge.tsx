@@ -61,7 +61,7 @@ export default function Challenge({ skill, onClose }: { skill: string; onClose: 
             : `${right} of ${questions.length} right, and you need ${need}. Review the topic, then try again.`}
         </p>
         {!checked ? <Button disabled={Object.keys(answers).length < questions.length} onClick={check}>Check answers</Button>
-          : <><LinkButton variant="ghost" href={`#path/${skill}`}>See {skillName(skill)} courses</LinkButton>{passed ? <Button onClick={onClose}>Done</Button> : <Button onClick={() => start(level)}>Try again</Button>}</>}
+          : <><LinkButton variant="ghost" href={`/path/${skill}`}>See {skillName(skill)} courses</LinkButton>{passed ? <Button onClick={onClose}>Done</Button> : <Button onClick={() => start(level)}>Try again</Button>}</>}
       </div>
     </Modal>
   )

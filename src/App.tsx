@@ -4,6 +4,7 @@ import ErrorBoundary from './components/ErrorBoundary'
 import Header from './components/layout/Header'
 import Sidebar from './components/layout/Sidebar'
 import { BottomNav } from './components/layout/nav'
+import { addressParts, followLinks, onNavigate } from './router'
 import { useNotSaving } from './services/safeStorage'
 import { useThemeStore } from './store/useThemeStore'
 import Welcome from './sections/Welcome'
@@ -22,8 +23,8 @@ const pages = {
 }
 type Id = 'welcome' | keyof typeof pages
 
-const fromHash = (): Id => {
-  const id = location.hash.slice(1).split('/')[0] // a page may add detail after a slash, as in #path/react
+const fromAddress = (): Id => {
+  const id = addressParts()[0] // a page may add detail after a slash, as in /path/react
   return Object.hasOwn(pages, id) ? (id as Id) : 'welcome'
 }
 
@@ -35,16 +36,13 @@ const Loading = () => (
 )
 
 export default function App() {
-  const [current, setCurrent] = useState<Id>(fromHash)
+  const [current, setCurrent] = useState<Id>(fromAddress)
   const theme = useThemeStore((s) => s.theme)
   const notSaving = useNotSaving()
 
   useEffect(() => { document.documentElement.classList.toggle('dark', theme === 'dark') }, [theme])
-  useEffect(() => {
-    const onHash = () => { setCurrent(fromHash()); window.scrollTo(0, 0) }
-    window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
-  }, [])
+  useEffect(() => onNavigate(() => { setCurrent(fromAddress()); window.scrollTo(0, 0) }), [])
+  useEffect(followLinks, [])
 
   if (current === 'welcome') return <MotionConfig reducedMotion="user"><Welcome /></MotionConfig>
   const { title, View } = pages[current]

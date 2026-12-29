@@ -14,13 +14,13 @@ const fill = () => vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() 
 async function openResume() {
   vi.resetModules()
   const { default: App } = await import('../../src/App')
-  location.hash = '#careers'
+  history.replaceState(null, '', '/careers')
   render(<App />)
   await screen.findByRole('heading', { level: 2, name: 'My Resume' }, { timeout: 10_000 })
   return userEvent.setup()
 }
 
-beforeEach(() => { location.hash = '' })
+beforeEach(() => { history.replaceState(null, '', '/') })
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()

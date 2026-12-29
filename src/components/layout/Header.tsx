@@ -11,12 +11,12 @@ export default function Header({ page }: { page: string }) {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
       <div className="flex h-16 items-center gap-3 px-4 lg:px-6">
-        <a href="#welcome" aria-label="SkillBridge home" className="flex items-center gap-2 font-bold"><Logo /><span className="hidden sm:inline">SkillBridge</span></a>
+        <a href="/welcome" aria-label="SkillBridge home" className="flex items-center gap-2 font-bold"><Logo /><span className="hidden sm:inline">SkillBridge</span></a>
         <div className="shrink-0 border-l border-line pl-3">
           <h1 className="truncate text-sm font-semibold">{page}</h1>
         </div>
         {title && (
-          <motion.a href="#careers" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} title="From your resume. Edit it on My Resume." className="group ml-auto flex min-w-0 items-center gap-2 rounded-full border border-line py-1 pl-1 pr-3 hover:border-accent">
+          <motion.a href="/careers" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} title="From your resume. Edit it on My Resume." className="group ml-auto flex min-w-0 items-center gap-2 rounded-full border border-line py-1 pl-1 pr-3 hover:border-accent">
             <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-white dark:text-slate-950">{title.split(' ').filter((_, i, all) => i === 0 || i === all.length - 1).map((w) => w[0]).join('').toUpperCase()}</span>
             <span className="min-w-0 max-w-56 leading-tight">
               <span className="block truncate text-sm font-semibold">{title}</span>

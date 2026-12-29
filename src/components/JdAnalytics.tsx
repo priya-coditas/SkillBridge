@@ -73,7 +73,7 @@ export default function JdAnalytics({ jd, owned, hasResume }: { jd: JdProfile; o
   return (
     <>
       <Card title="Job match">
-        {!hasResume && <p className="mb-3 text-sm text-warn"><a href="#careers" className="font-semibold underline">Add your resume</a> to compare it with this job.</p>}
+        {!hasResume && <p className="mb-3 text-sm text-warn"><a href="/careers" className="font-semibold underline">Add your resume</a> to compare it with this job.</p>}
         {hasResume && <div className="mb-4"><StatusKey have={matched.length} learn={gap.length} /></div>}
         <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat index={0} label="Match score" value={hasResume ? <><CountUp value={score} />%</> : '–'} note={unknown.length ? `Leaves out ${unknown.length} ${unknown.length === 1 ? 'term' : 'terms'}, listed below` : 'Required skills count double'} />
@@ -86,7 +86,7 @@ export default function JdAnalytics({ jd, owned, hasResume }: { jd: JdProfile; o
           <div className={`mt-4 flex flex-wrap items-center gap-3 rounded-xl border p-4 text-sm ${weak.length ? 'border-warn' : 'border-have'}`}>
             <p className="min-w-0 flex-1 basis-64"><strong>{matched.length} matched, {matched.length - weak.length} you can back up.</strong>{' '}
               {weak.length ? <span className="text-muted">Nothing behind {weak.map((s) => skillName(s.id)).join(', ')} yet{weakRequired > 0 && (weak.length === 1 ? ', and it is required' : `, and ${weakRequired} of them ${weakRequired === 1 ? 'is' : 'are'} required`)}.</span> : <span className="text-muted">Every match is tested or linked to your work.</span>}</p>
-            {weak.length > 0 && <LinkButton href="#prove" variant="ghost" onClick={() => setRole('jd')}>Prove these skills<ArrowRight className="cta-icon size-4" /></LinkButton>}
+            {weak.length > 0 && <LinkButton href="/prove" variant="ghost" onClick={() => setRole('jd')}>Prove these skills<ArrowRight className="cta-icon size-4" /></LinkButton>}
           </div>
         )}
 
@@ -129,7 +129,7 @@ export default function JdAnalytics({ jd, owned, hasResume }: { jd: JdProfile; o
           </p>
         )}
         <div className="mt-4 flex flex-wrap gap-3">
-          {gap.length > 0 && <LinkButton href="#path" onClick={() => setRole('jd')}>Compare courses for this job<ArrowRight className="cta-icon size-4" /></LinkButton>}
+          {gap.length > 0 && <LinkButton href="/path" onClick={() => setRole('jd')}>Compare courses for this job<ArrowRight className="cta-icon size-4" /></LinkButton>}
         </div>
       </Card>
     </>

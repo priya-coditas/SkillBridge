@@ -17,8 +17,8 @@ export default function SkillCourses({ skill }: { skill: string }) {
     <>
       <PageTitle title={`${name} courses`}>Only courses for {name}. Your choice is saved to your learning path.</PageTitle>
       <div className="flex flex-wrap gap-3">
-        <LinkButton variant="ghost" href="#prove"><ArrowLeft className="size-4" />Back to Prove It</LinkButton>
-        <LinkButton variant="ghost" href="#path"><Route className="size-4" />See my full learning path</LinkButton>
+        <LinkButton variant="ghost" href="/prove"><ArrowLeft className="size-4" />Back to Prove It</LinkButton>
+        <LinkButton variant="ghost" href="/path"><Route className="size-4" />See my full learning path</LinkButton>
       </div>
       <Chips label="Cost" value={cost} onChange={setCost} options={[{ value: 'all', label: 'All courses' }, { value: 'free', label: 'Free' }, { value: 'paid', label: 'Paid' }]} />
 

@@ -70,7 +70,7 @@ export default function AtsReview({ checks, skills, jd }: { checks: AtsCheck[] |
           ) : <p className="text-muted">Your resume mentions every skill found in the job description.</p>}
         </div>
       )}
-      {!jd && <p className="mt-4 text-sm text-muted"><a href="#job" className="font-semibold underline">Add a job description</a> to see which keywords your resume is missing.</p>}
+      {!jd && <p className="mt-4 text-sm text-muted"><a href="/job" className="font-semibold underline">Add a job description</a> to see which keywords your resume is missing.</p>}
 
       <div className="mt-4 space-y-2">
         <Expandable title="Formatting tips we cannot check automatically"><ul className="list-disc space-y-1 pl-5">{general.map((t) => <li key={t}>{t}</li>)}</ul></Expandable>

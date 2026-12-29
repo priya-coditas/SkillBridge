@@ -11,19 +11,15 @@ import StudyPlan from '../components/StudyPlan'
 import { Card, Chips, LinkButton, PageTitle } from '../components/ui'
 import { CountUp, ScoreRing, TiltCard } from '../components/ui/motion'
 import skillList from '../data/skills.json'
+import { addressParts, onNavigate } from '../router'
 import { skillName } from '../services/careerService'
 import { findRoles, goalOf, isFree, isPaid, optionsFor, roadmap } from '../services/pathService'
 import { backed } from '../services/proofService'
 import { useCareerStore } from '../store/useCareerStore'
 
-const onHash = (listen: () => void) => {
-  window.addEventListener('hashchange', listen)
-  return () => window.removeEventListener('hashchange', listen)
-}
-
-/** The whole path, or the courses for one skill when the address names it, as in #path/react. */
+/** The whole path, or the courses for one skill when the address names it, as in /path/react. */
 export default function LearningPath() {
-  const skill = useSyncExternalStore(onHash, () => location.hash.split('/')[1])
+  const skill = useSyncExternalStore(onNavigate, () => addressParts()[1])
   return skillList.some((s) => s.id === skill) ? <SkillCourses key={skill} skill={skill} /> : <FullPath />
 }
 
@@ -81,7 +77,7 @@ function FullPath() {
                 {have.map((s) => <li key={s} className="inline-flex items-center gap-1 rounded-full border border-good px-2.5 py-0.5 text-xs text-good"><Check className="size-3" />{skillName(s)}</li>)}
               </ul>
             )}
-            {!owned.length && <p className="mt-3 text-sm text-warn"><a href="#careers" className="font-semibold underline">Add your resume</a> so skills you already have are left out.</p>}
+            {!owned.length && <p className="mt-3 text-sm text-warn"><a href="/careers" className="font-semibold underline">Add your resume</a> so skills you already have are left out.</p>}
           </div>
         </div>
       </Card>
@@ -106,7 +102,7 @@ function FullPath() {
           {weak.length > 0 && (
             <section aria-label="Back these up first" className="flex flex-wrap items-center gap-3 rounded-2xl border border-warn bg-surface p-4 text-sm">
               <p className="min-w-0 flex-1 basis-64"><strong>Back these up first.</strong> <span className="text-muted">You list {weak.map(skillName).join(', ')}, with no challenge passed or project linked.</span></p>
-              <LinkButton href="#prove" variant="ghost">Prove them</LinkButton>
+              <LinkButton href="/prove" variant="ghost">Prove them</LinkButton>
             </section>
           )}
           {next && <NextUp skill={skillName(next.id)} course={chosenFor(next.id)} chosen={chosenFor(next.id)?.id === picks[next.id]} options={list(next.id).length} filtered={cost !== 'all'} onOpen={() => jumpTo(next.id)} onLearned={() => learned(next.id)} />}

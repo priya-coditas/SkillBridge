@@ -65,10 +65,10 @@ export default function IntroTour({ onClose }: { onClose: () => void }) {
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <Button variant="ghost" disabled={step === 0} onClick={() => setStep(step - 1)}><ArrowLeft aria-hidden className="size-4" />Back</Button>
-          <a href={`#${id}`} className="text-sm font-semibold text-accent hover:underline">Open {label}</a>
+          <a href={`/${id}`} className="text-sm font-semibold text-accent hover:underline">Open {label}</a>
           <span className="ml-auto">
             {last
-              ? <LinkButton href="#careers">Start with my resume<ArrowRight aria-hidden className="cta-icon size-4" /></LinkButton>
+              ? <LinkButton href="/careers">Start with my resume<ArrowRight aria-hidden className="cta-icon size-4" /></LinkButton>
               : <Button onClick={() => setStep(step + 1)}>Next: {steps[step + 1].label}<ArrowRight aria-hidden className="cta-icon size-4" /></Button>}
           </span>
         </div>

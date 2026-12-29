@@ -73,7 +73,7 @@ export default function Careers() {
                 <Card title="Choose your goal">
                   <GoalPicker value={roleId} onChange={setRole} />
                   {gap.length > 0 && <motion.p key={roleId} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-3 text-sm"><strong>Skills to gain:</strong> {gap.map(skillName).join(', ')}</motion.p>}
-                  <LinkButton href="#path" className="mt-4">{gap.length || !roleId ? 'Build my learning path' : 'View my path'}<ArrowRight className="cta-icon size-4" /></LinkButton>
+                  <LinkButton href="/path" className="mt-4">{gap.length || !roleId ? 'Build my learning path' : 'View my path'}<ArrowRight className="cta-icon size-4" /></LinkButton>
                 </Card>
                 <AtsReview checks={ats} skills={skills} jd={jd} />
               </>
@@ -86,7 +86,7 @@ export default function Careers() {
             <div className="mb-4">
               <SkillMap layout="orbit" nodes={nodes} selected={node} onSelect={setNode} label={`3D map of your ${skills.length + learned.length} skills${gap.length ? ` and ${gap.length} to gain` : ''}. The same skills are listed on this page.`} />
               <p role="status" className="mt-2 text-sm">{picked
-                ? <><strong>{picked.label}:</strong> {learned.includes(picked.id) ? 'learned on your Learning Path. Not on your resume yet.' : picked.have ? skills.find((s) => s.id === picked.id)?.evidence : <>not on your resume yet. <a href={`#path/${picked.id}`} className="text-accent underline">See courses</a></>}</>
+                ? <><strong>{picked.label}:</strong> {learned.includes(picked.id) ? 'learned on your Learning Path. Not on your resume yet.' : picked.have ? skills.find((s) => s.id === picked.id)?.evidence : <>not on your resume yet. <a href={`/path/${picked.id}`} className="text-accent underline">See courses</a></>}</>
                 : <span className="text-muted">Choose a skill in the map to see where it came from.</span>}</p>
             </div>
           )}

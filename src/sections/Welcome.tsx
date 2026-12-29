@@ -14,10 +14,10 @@ import { useThemeStore } from '../store/useThemeStore'
 const BridgeScene = lazy(() => import('../components/three/BridgeScene'))
 
 const features = [
-  { href: '#careers', title: 'Check your resume', text: 'See the skills it shows and what to fix for applicant tracking systems (ATS), then download it.', Icon: FileText },
-  { href: '#job', title: 'Match a job', text: 'Paste a job description and compare it with your skills.', Icon: Target },
-  { href: '#prove', title: 'Prove your skills', text: 'Pass short challenges and link your work, so every claim holds up.', Icon: BadgeCheck },
-  { href: '#path', title: 'Close the gap', text: 'Get an ordered learning path with free and paid courses to compare.', Icon: Route },
+  { href: '/careers', title: 'Check your resume', text: 'See the skills it shows and what to fix for applicant tracking systems (ATS), then download it.', Icon: FileText },
+  { href: '/job', title: 'Match a job', text: 'Paste a job description and compare it with your skills.', Icon: Target },
+  { href: '/prove', title: 'Prove your skills', text: 'Pass short challenges and link your work, so every claim holds up.', Icon: BadgeCheck },
+  { href: '/path', title: 'Close the gap', text: 'Get an ordered learning path with free and paid courses to compare.', Icon: Route },
 ]
 const example = [{ name: 'React', have: true }, { name: 'TypeScript', have: true }, { name: 'SQL', have: true }, { name: 'Docker', have: false }, { name: 'AWS', have: false }]
 
@@ -62,8 +62,8 @@ export default function Welcome() {
             <h2 className="max-w-[16ch] text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-6xl 2xl:text-7xl">From your resume to the role you want</h2>
             <p className="mt-5 max-w-[52ch] text-base text-muted sm:text-lg">Add your resume to see the skills you have, the ones a job asks for, and the courses that get you there.</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <LinkButton href="#careers" className="cta-large">{analysed ? 'Continue to my resume' : 'Add my resume'}<ArrowRight className="cta-icon size-5" /></LinkButton>
-              {analysed && <LinkButton href="#path" variant="ghost" className="cta-large">Open my learning path</LinkButton>}
+              <LinkButton href="/careers" className="cta-large">{analysed ? 'Continue to my resume' : 'Add my resume'}<ArrowRight className="cta-icon size-5" /></LinkButton>
+              {analysed && <LinkButton href="/path" variant="ghost" className="cta-large">Open my learning path</LinkButton>}
               <Button variant="ghost" className="cta-large" onClick={() => setIntro(true)}><Play aria-hidden className="size-4" />How it works</Button>
             </div>
             <p className="mt-5 flex items-center gap-2 text-sm text-muted"><ShieldCheck aria-hidden className="size-4 shrink-0 text-good" />Your resume is read in this browser and never uploaded.</p>
@@ -99,7 +99,7 @@ export default function Welcome() {
         <section aria-labelledby="welcome-trending">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
             <h2 id="welcome-trending" className="flex items-center gap-2 text-xl font-bold tracking-tight"><TrendingUp aria-hidden className="size-5 text-accent" />Trending courses</h2>
-            <a href="#trending" className="group flex items-center gap-1.5 text-sm font-semibold text-accent">See all courses and blogs<ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" /></a>
+            <a href="/trending" className="group flex items-center gap-1.5 text-sm font-semibold text-accent">See all courses and blogs<ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" /></a>
           </div>
           <ul className="grid gap-3 md:grid-cols-3 lg:gap-5">
             {trending.map((c, i) => (

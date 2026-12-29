@@ -1,6 +1,6 @@
 # SkillBridge
 
-Career and learning app (React, TypeScript, Vite). It opens on a welcome screen (`#welcome`), which leads to My Resume. No backend; data is local JSON (except Trending blogs and the GitHub project check) and progress is kept in localStorage. It includes My Resume (resume analysis and ATS check) and Job Match (job description analysis), both run in the browser, Prove It (challenges and project links that back up a skill), Learning Path (course comparison) and Trending. Trending blogs load live from the dev.to API; the course list in `src/data/trending.json` is edited by hand.
+Career and learning app (React, TypeScript, Vite). It opens on a welcome screen (`/welcome`, also at `/`), which leads to My Resume. No backend; data is local JSON (except Trending blogs and the GitHub project check) and progress is kept in localStorage. It includes My Resume (resume analysis and ATS check) and Job Match (job description analysis), both run in the browser, Prove It (challenges and project links that back up a skill), Learning Path (course comparison) and Trending. Trending blogs load live from the dev.to API; the course list in `src/data/trending.json` is edited by hand.
 
     npm install
     npm run dev
@@ -9,6 +9,7 @@ Career and learning app (React, TypeScript, Vite). It opens on a welcome screen 
 
 - `src/data/`: editable content: skills, roles, courses and challenges
 - `src/sections/`: one component per page
+- `src/router.ts`: page addresses such as `/careers`. The server must answer any unknown path with `index.html` (`serve -s` in `lab.yml` does). Old `/#careers` links still work
 - `src/services/safeStorage.ts`: saves progress in localStorage. When storage is blocked or full the app keeps working and shows a notice
 - `tests/`: automated tests (Vitest). `npm run test:watch` reruns them as you edit. `tests/data.test.ts` checks the files in `src/data/`, so run the tests after editing those. No test uses the network; PDFs and the 3D views are not covered.
 
@@ -28,4 +29,4 @@ Review on My Resume shows the original PDF, an ATS version, and an editor with a
 
 The resume and job description text is kept in sessionStorage for review and editing and goes when the tab closes.
 
-`#path/<skill id>`, as in `#path/react`, shows only the courses for that skill and the skills closest to it. The "See courses" links on Prove It and My Resume use it.
+`/path/<skill id>`, as in `/path/react`, shows only the courses for that skill and the skills closest to it. The "See courses" links on Prove It and My Resume use it.
