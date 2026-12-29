@@ -1,0 +1,8 @@
+[
+ {"platform": "Coursera", "price": "₹2,099 a month or ₹13,999 a year (Coursera Plus, India)", "monthly": 2099, "yearly": 13999, "currency": "INR", "trial": "7 days (monthly plan)", "refund": "14 days (yearly plan)", "official": true, "source": "https://www.coursera.org/courseraplus"},
+ {"platform": "Udemy", "price": "Set per course and often discounted; check the course page", "monthly": null, "yearly": null, "currency": null, "trial": null, "refund": "30 days, with conditions", "official": true, "source": "https://support.udemy.com/hc/en-us/articles/229604248"},
+ {"platform": "DataCamp", "price": "₹1,162 a month, billed yearly (India)", "monthly": null, "yearly": 13944, "currency": "INR", "trial": null, "refund": null, "official": true, "source": "https://www.datacamp.com/pricing"},
+ {"platform": "LinkedIn Learning", "price": "About $39.99 a month", "monthly": 39.99, "yearly": null, "currency": "USD", "trial": null, "refund": null, "official": false, "source": "https://www.linkedin.com/learning/subscription/products"},
+ {"platform": "KodeKloud", "price": "About $29 a month, or $15 a month billed yearly", "monthly": 29, "yearly": 180, "currency": "USD", "trial": null, "refund": "30 days", "official": false, "source": "https://kodekloud.com/pricing"},
+ {"platform": "DeepLearning.AI", "price": "$30 a month, or $25 a month billed yearly", "monthly": 30, "yearly": 300, "currency": "USD", "trial": "7 days", "refund": null, "official": true, "source": "https://www.deeplearning.ai/courses/agentic-ai/"}
+]

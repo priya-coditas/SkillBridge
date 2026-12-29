@@ -1,0 +1,1604 @@
+{
+ "python": {
+  "easy": [
+   ["Which type stores key and value pairs?", "dict", "list", "tuple", "A dict looks values up by key."],
+   ["What does len([1, 2, 3]) return?", "3", "2", "6", "len counts the items in the list."],
+   ["Which keyword starts a function definition?", "def", "func", "lambda:", "def names a function. lambda makes a small unnamed one."]
+  ],
+  "medium": [
+   ["A function defined as def add(x, items=[]) returns old values on later calls. Why?", "The default list is created once and shared", "Python caches the return value of functions", "Lists passed as arguments are always copied", "Default values are evaluated once, when the function is defined. Use None and create the list inside."],
+   ["You must process a 20 GB log file on a small machine. What do you use?", "A loop over the file object, line by line", "file.read() followed by a split on newlines", "file.readlines() stored in a tuple", "Iterating over a file reads a line at a time, so memory stays low."],
+   ["CPU-heavy pure Python code is no faster with threads in standard CPython. What helps?", "Use multiprocessing", "Add more threads", "Switch to asyncio", "The global interpreter lock lets one thread run Python bytecode at a time. Separate processes avoid it."],
+   ["You need to remove duplicates from a list and do not care about order. What is simplest?", "set(items)", "items.sort()", "items.pop()", "A set keeps one copy of each value."]
+  ],
+  "difficult": [
+   ["What does a function containing yield return when you call it?", "A generator that runs as you iterate", "The first yielded value", "A list of all yielded values", "The body only runs when values are requested."],
+   ["You write a decorator and the wrapped function loses its name and docstring. What fixes it?", "functools.wraps on the wrapper", "Returning the name as a string", "Calling the function inside the decorator", "wraps copies the metadata from the original function."],
+   ["a = [[0] * 2] * 3, then a[0][0] = 1. What is a?", "[[1, 0], [1, 0], [1, 0]]", "[[1, 0], [0, 0], [0, 0]]", "[[1, 1], [0, 0], [0, 0]]", "Multiplying the outer list repeats a reference to the same inner list."]
+  ]
+ },
+ "javascript": {
+  "easy": [
+   ["Which keyword declares a variable that cannot be reassigned?", "const", "let", "var", "const blocks reassignment, though an object it holds can still change."],
+   ["Which operator compares both value and type?", "===", "==", "=", "== converts types first, which can surprise you."],
+   ["Which array method returns a new array with every item changed?", "map", "forEach", "push", "forEach returns undefined, and push changes the array."]
+  ],
+  "medium": [
+   ["Three independent API calls run one after another with await. How do you speed them up?", "Start all three and await Promise.all", "Wrap each await in its own try block", "Replace await with a forEach loop", "Promise.all lets independent requests overlap instead of queueing."],
+   ["A class method loses this when passed as a click handler. What fixes it?", "Bind it or wrap it in an arrow function", "Declare the method with the var keyword", "Call the method once before passing it", "this depends on how a function is called. Binding or an arrow wrapper keeps it."],
+   ["What does 0 || 5 give, compared with 0 ?? 5?", "5 and 0", "0 and 5", "5 and 5", "|| falls back on any falsy value, while ?? falls back only on null or undefined."],
+   ["What does const copy = { ...user } do with a nested address object?", "Both copies share the same address", "The address is copied as well", "The address is left out", "Spread makes a shallow copy."]
+  ],
+  "difficult": [
+   ["In which order do these log: setTimeout(A, 0), Promise.resolve().then(B), then a plain C?", "C, B, A", "A, B, C", "C, A, B", "Sync code runs first, then microtasks such as promises, then timers."],
+   ["A loop using var i sets three timeouts that log i, from 0 while i < 3. What is printed?", "3, 3, 3", "0, 1, 2", "2, 2, 2", "All callbacks share one i, which is 3 by then. let gives each turn its own."],
+   ["Promise.all gets five requests and one rejects. What do you get?", "A rejection with that error", "Four results and one null", "A wait, then a list of statuses", "Use Promise.allSettled when you want every outcome."]
+  ]
+ },
+ "typescript": {
+  "easy": [
+   ["What happens to TypeScript types at run time?", "They are removed", "They are checked on every call", "They become classes", "Types only exist while compiling."],
+   ["How do you mark an optional property in an interface?", "name?: string", "name: string!", "optional name: string", "The question mark allows the property to be absent."],
+   ["What is the type of a value that is either text or a number?", "string | number", "string & number", "[string, number]", "A union allows one type or the other."]
+  ],
+  "medium": [
+   ["You receive JSON from an API you do not control. Which type is safest at first?", "unknown, then narrow it with checks", "any, then add types where needed", "The expected type, using as", "unknown forces a check before use. any and as switch checking off."],
+   ["A union has kind: 'circle' or kind: 'square'. How do you access radius safely?", "Check kind first, so the type narrows", "Cast the value with as any", "Make radius optional on both types", "A shared literal field makes a discriminated union that TypeScript can narrow."],
+   ["Which type makes every field of User optional for an update form?", "Partial<User>", "Pick<User>", "Readonly<User>", "Partial marks all properties optional. Pick needs the keys you want."],
+   ["Which utility type builds a type from only the id and name of User?", "Pick<User, 'id' | 'name'>", "Partial<User>", "Record<User, string>", "Pick keeps just the keys you list."]
+  ],
+  "difficult": [
+   ["How do you make the compiler report a missed case in a switch over a union?", "Assign the value to never in default", "Return undefined in default", "Add a default that logs a warning", "If a case is missed, the value is not never, so it fails to compile."],
+   ["What does satisfies do that a type annotation does not?", "Checks the type but keeps the narrower inferred one", "Converts the value at run time", "Turns off checks for that value", "An annotation widens the variable to the stated type."],
+   ["With type A<T> = T extends string ? 'yes' : 'no', what is A<string | number>?", "'yes' | 'no'", "'no'", "'yes'", "Conditional types distribute over each member of a union."]
+  ]
+ },
+ "java": {
+  "easy": [
+   ["Which method does the JVM call to start a program?", "main", "start", "init", "The classic entry point is public static void main(String[] args)."],
+   ["Which collection does not allow duplicates?", "Set", "List", "ArrayList", "A Set holds each element at most once."],
+   ["What does final on a local variable mean?", "It can be assigned only once", "It is visible everywhere", "It is deleted after use", "The reference is fixed, though the object may still change."]
+  ],
+  "medium": [
+   ["Two String objects hold the same text but == is false. Why?", "== compares references, not content", "Strings are mutable, so they differ", "== ignores objects made with new", "Use equals() to compare the content of strings."],
+   ["You override equals() on a class used as a HashMap key. What else is needed?", "Override hashCode() to match", "Implement Comparable", "Mark the class as final", "Equal objects must have equal hash codes, or lookups in the map fail."],
+   ["What is the most reliable way to close a file reader when errors can occur?", "try-with-resources", "Close it at the end of the try block", "Leave it to the garbage collector", "try-with-resources closes it whether or not an exception is thrown."],
+   ["Removing items from a list inside a for-each loop throws ConcurrentModificationException. What is better?", "removeIf, or an Iterator's remove", "Catching the exception and continuing", "Making the list static", "They change the list in a way the iteration knows about."]
+  ],
+  "difficult": [
+   ["Two threads run count++ on a volatile int. Why can updates be lost?", "++ is a read, a change and a write, not one step", "volatile stops threads from writing", "An int is too small for two threads", "volatile gives visibility, not atomicity. Use AtomicInteger."],
+   ["What does List<? extends Number> let you do safely?", "Read Numbers, but not add them", "Add any Number, but not read", "Read and add any Number", "The real type might be List<Integer>, so adding a Double would be wrong."],
+   ["Integer a = 1000, b = 1000. Why is a == b usually false?", "They are different boxed objects", "1000 is too large for Integer", "== rounds large values", "Only small values, -128 to 127, are sure to be cached. Use equals."]
+  ]
+ },
+ "csharp": {
+  "easy": [
+   ["Which keyword lets the compiler work out a local variable's type?", "var", "dynamic", "object", "var is still strongly typed at compile time."],
+   ["Which statement disposes a resource automatically?", "using", "lock", "yield", "using calls Dispose at the end of the scope."],
+   ["What does string? mean with nullable reference types on?", "The string may be null", "The string is optional to compile", "The string is empty", "The compiler warns if you use it without a null check."]
+  ],
+  "medium": [
+   ["An ASP.NET request thread is blocked by calling .Result on a task. What is better?", "Use await all the way up the call chain", "Wrap the call in a lock statement", "Call .Wait() instead of .Result", "Blocking on async code wastes threads and can deadlock in some contexts."],
+   ["An EF Core list page runs one query per order to load its customer. What fixes it?", "Load customers in the query with Include", "Call SaveChanges after each order", "Turn on change tracking for the list", "This is the N+1 problem. Include or a projection fetches the data together."],
+   ["Which service lifetime is the usual choice for an EF Core DbContext in a web app?", "Scoped", "Singleton", "Static", "Scoped gives one context per request. DbContext is not thread-safe."],
+   ["A LINQ query variable is looped over twice and hits the database twice. Why?", "Execution is deferred until you iterate", "LINQ always runs in pairs", "The first loop failed", "Call ToList to run it once and keep the results."]
+  ],
+  "difficult": [
+   ["Why is async void risky outside event handlers?", "Callers cannot await it or catch its exceptions", "It runs slower than async Task", "It cannot contain await", "Return Task so callers can observe the outcome."],
+   ["A singleton service takes a scoped service in its constructor. What is the problem?", "The scoped service lives as long as the singleton", "The singleton is created on every request", "The scoped service becomes thread-safe", "This captive dependency can hold stale or unsafe state. Create a scope instead."],
+   ["What is the main difference between a struct and a class?", "A struct is copied by value on assignment", "A struct cannot have methods", "A struct always lives on the heap", "Classes are reference types, so assignment copies the reference."]
+  ]
+ },
+ "cpp": {
+  "easy": [
+   ["Which container is the usual default for a growing list?", "std::vector", "std::list", "std::map", "Contiguous storage makes it fast in most cases."],
+   ["What does const T& as a parameter avoid?", "Copying the object", "Using the object", "Compiling the object", "It passes by reference and promises not to change it."],
+   ["Which operator reaches a member through a pointer?", "->", ".", "::", "p->x is short for (*p).x."]
+  ],
+  "medium": [
+   ["Which is the best default for a single owner of a heap object?", "std::unique_ptr", "std::shared_ptr", "A raw pointer with delete", "unique_ptr frees the object automatically and has no reference counting cost."],
+   ["You delete a derived object through a base pointer. What must the base class have?", "A virtual destructor", "A private constructor", "A static destructor", "Without a virtual destructor, this is undefined behaviour."],
+   ["You push to a std::vector while holding a pointer to its first element. What is the risk?", "The vector may reallocate, leaving it dangling", "The vector may sort itself and move the element", "The pointer may become a null pointer", "Growth beyond capacity moves elements and invalidates pointers and iterators."],
+   ["Two shared_ptr objects point at each other and are never freed. What fixes it?", "Make one of them a weak_ptr", "Call reset twice", "Use a larger heap", "weak_ptr does not add to the count, so the cycle breaks."]
+  ],
+  "difficult": [
+   ["What does std::move do by itself?", "Casts to an rvalue; nothing is moved yet", "Copies the object to new memory", "Frees the original object", "The move constructor or assignment does the actual move."],
+   ["A class manages a raw resource and defines a destructor only. What is the danger?", "Default copies share it and free it twice", "The destructor never runs", "The class cannot be created", "Follow the rule of three or five, or better, the rule of zero."],
+   ["Why mark a move constructor noexcept?", "So vector can move elements when it grows", "So it runs at compile time", "So it cannot be overloaded", "Otherwise vector copies, to keep its strong exception guarantee."]
+  ]
+ },
+ "golang": {
+  "easy": [
+   ["Which operator declares and assigns a variable in a function?", ":=", "==", "<-", "The type is worked out from the value."],
+   ["How do Go functions usually report failure?", "By returning an error value", "By throwing an exception", "By printing and exiting", "Callers check if err != nil."],
+   ["Which keyword starts a function in a new goroutine?", "go", "async", "spawn", "go f() runs f at the same time as the caller."]
+  ],
+  "medium": [
+   ["A goroutine sends on an unbuffered channel that nobody reads. What happens?", "It blocks, and the goroutine can leak", "The value is dropped silently", "The channel closes by itself", "An unbuffered send waits for a receiver. Use a context or select to give up."],
+   ["How do you add context to an error so callers can still use errors.Is?", "fmt.Errorf with %w", "fmt.Errorf with %s", "panic with the message", "%w wraps the original error, so it can still be matched."],
+   ["Several goroutines write to one map. What do you need?", "A mutex or another form of synchronisation", "Nothing, because maps are safe to share", "A larger initial map capacity", "Plain Go maps are not safe for concurrent writes."],
+   ["When does a deferred call run?", "When the surrounding function returns", "At the end of the current block", "Immediately, in the background", "This makes defer handy for closing files."]
+  ],
+  "difficult": [
+   ["A function returns a nil *MyErr as an error, yet err != nil is true. Why?", "The interface holds a type, so it is not nil", "nil pointers cannot be returned", "Errors are never nil in Go", "An interface is nil only when both type and value are nil. Return plain nil."],
+   ["b := a[:2], then b = append(b, 9), and a has 5 items. What happens to a?", "a[2] becomes 9", "a stays unchanged", "a grows to 6 items", "The slices share an array with spare capacity, so append writes into it."],
+   ["What happens if you send on a closed channel?", "It panics", "It blocks forever", "It is ignored", "Receiving from a closed channel gives zero values. Only the sender should close it."]
+  ]
+ },
+ "react": {
+  "easy": [
+   ["How do you pass data from a parent to a child component?", "Props", "Refs", "Effects", "Props flow down the tree."],
+   ["Which hook adds state to a function component?", "useState", "useEffect", "useContext", "It returns the value and a function to update it."],
+   ["What does a component need on each item when it renders a list?", "A key", "A ref", "An id attribute", "Keys help React match items between renders."]
+  ],
+  "medium": [
+   ["A filtered list is worked out from props and state. Where should it live?", "Calculate it during render", "Copy it to state in an effect", "Store it in a ref and update that", "Derived values need no state. An extra effect adds renders and stale data."],
+   ["Rows lose their input text when the list is re-sorted. What is the likely cause?", "The array index is used as the key", "The list is missing useMemo", "The inputs are controlled", "Index keys tie state to position. Use a stable id."],
+   ["An effect fetches by userId, and fast changes show the wrong user. What fixes it?", "Ignore or abort the old request in cleanup", "Remove userId from the dependencies", "Move the fetch into useMemo", "Without cleanup, a slow earlier response can overwrite a newer one."],
+   ["Three setCount(count + 1) calls in one click add only 1. What fixes it?", "setCount(c => c + 1)", "Waiting between the calls", "Putting count in a ref", "An updater works from the latest queued value, not the one from this render."]
+  ],
+  "difficult": [
+   ["An interval set in an effect with [] always logs the first count. Why?", "The callback closed over the first render's value", "Effects cannot read state", "Intervals run before state is set", "This is a stale closure. Use an updater or add the dependency."],
+   ["A child wrapped in memo still re-renders each time. What is a likely cause?", "A new object or function is passed as a prop", "memo only works on lists", "The child has no state", "memo compares props by reference, so stabilise them."],
+   ["You want a form to reset fully when userId changes. What is the cleanest way?", "Give the form key={userId}", "Clear each field in an effect", "Reload the page", "A new key makes React create a fresh component with fresh state."]
+  ]
+ },
+ "angular": {
+  "easy": [
+   ["Which syntax shows a component value in a template?", "{{ value }}", "${ value }", "<% value %>", "This is interpolation."],
+   ["How does a parent pass a value to a child component?", "Property binding to an input", "Event binding to an output", "A route guard", "Inputs go down and outputs go up."],
+   ["What is a service usually for?", "Shared logic and data access", "Page styling", "HTML templates", "Services are injected where they are needed."]
+  ],
+  "medium": [
+   ["A component subscribes to a long-lived Observable. What avoids a memory leak?", "Use the async pipe or unsubscribe on destroy", "Subscribe again in every change detection", "Convert the component to a service", "The async pipe unsubscribes when the view is destroyed."],
+   ["A search box should cancel the previous request on new input. Which operator?", "switchMap", "mergeMap", "concatMap", "switchMap drops the previous inner Observable when a new value arrives."],
+   ["With OnPush, a list does not refresh after items.push(x). Why?", "The array reference did not change", "OnPush turns off all rendering", "push does not work inside components", "OnPush checks inputs by reference, so pass a new array."],
+   ["Which kind of form suits complex validation and dynamic fields?", "Reactive forms", "Plain HTML forms", "Template reference variables", "The form model lives in code, so it is easy to change and test."]
+  ],
+  "difficult": [
+   ["A save button is clicked quickly, and each save must finish in order. Which operator?", "concatMap", "switchMap", "exhaustMap", "concatMap queues them. switchMap would cancel and exhaustMap would ignore."],
+   ["ExpressionChangedAfterItHasBeenChecked appears in development. What does it mean?", "A bound value changed after change detection checked it", "A template has a syntax error", "An Observable has completed", "Move the update earlier in the cycle, or set it asynchronously."],
+   ["A service is provided in a component's own providers array. What is the effect?", "Each component instance gets its own copy", "The whole app shares one copy", "The service cannot be injected", "Element-level providers create a new instance below that component."]
+  ]
+ },
+ "vue": {
+  "easy": [
+   ["Which directive shows an element only when a condition is true?", "v-if", "v-for", "v-bind", "v-if adds or removes the element."],
+   ["Which directive gives two-way binding on an input?", "v-model", "v-on", "v-text", "It combines a value binding and an update event."],
+   ["In script code, how do you read a ref called count?", "count.value", "count()", "$count", "Templates unwrap refs for you, but script code does not."]
+  ],
+  "medium": [
+   ["A total depends on the items in a cart. What should you use?", "A computed property", "A watcher that sets a ref", "A method called in mounted", "Computed values are cached and update when their dependencies change."],
+   ["You destructure a reactive() object and the values stop updating. What helps?", "Use toRefs", "Use v-once", "Use nextTick", "Plain destructuring copies the values. toRefs keeps the link."],
+   ["A child must change a value owned by its parent. What is the usual pattern?", "Emit an event and let the parent update", "Assign to the prop inside the child", "Read the parent through the DOM", "Props flow down and events go up."],
+   ["An element is toggled very often. What is usually cheaper than v-if?", "v-show", "v-once", "v-html", "v-show only switches CSS display, so nothing is rebuilt."]
+  ],
+  "difficult": [
+   ["You watch a reactive object through a getter, and nested changes are missed. What helps?", "The deep option", "The once option", "A shorter getter", "A getter's watcher fires only when the returned reference changes."],
+   ["You set a value and read the DOM at once, but it is old. What do you do?", "await nextTick() first", "Call the setter twice", "Use v-pre", "Vue batches DOM updates, and nextTick waits for them."],
+   ["What do provide and inject solve?", "Passing data deep without props at each level", "Loading components lazily", "Caching API responses", "They link an ancestor to any descendant."]
+  ]
+ },
+ "htmlcss": {
+  "easy": [
+   ["Which element holds the main heading of a page?", "h1", "header", "title", "title sets the browser tab text, and header is a section."],
+   ["Which attribute describes an image for screen readers?", "alt", "title", "src", "alt text also shows when the image fails to load."],
+   ["Which CSS property changes text colour?", "color", "font-color", "text-style", "background-color sets the area behind it."]
+  ],
+  "medium": [
+   ["You need cards in rows and columns that wrap to fit the screen. What fits best?", "CSS Grid with auto-fit and minmax", "Absolute positioning with media queries", "Floats with fixed pixel widths", "Grid can fit as many columns as there is room for."],
+   ["Which element is right for something that opens a dialog on the same page?", "button", "a without an href", "div with onclick", "A button gives keyboard support and the right role for free."],
+   ["An element with width: 100% and padding overflows its parent. What fixes it?", "box-sizing: border-box", "display: inline", "z-index: 1", "border-box includes padding and border in the width."],
+   ["You want to centre one item both ways in a flex container. What do you set?", "justify-content and align-items to center", "float and clear", "text-align and top", "One works on the main axis, the other on the cross axis."]
+  ],
+  "difficult": [
+   ["z-index: 9999 still sits under another element. What is the usual reason?", "Its parent forms a lower stacking context", "The number is too large", "z-index needs an id selector", "z-index is only compared within the same stacking context."],
+   ["Which selector wins: #menu a, or .nav .item a.active?", "#menu a", ".nav .item a.active", "Whichever comes last", "One id outweighs any number of classes."],
+   ["A long word in a flex item stretches the layout. What often fixes it?", "min-width: 0 on the item", "flex-grow: 2 on the item", "position: relative on the item", "Flex items default to min-width: auto, so they will not shrink below their content."]
+  ]
+ },
+ "nodejs": {
+  "easy": [
+   ["Which file lists a project's dependencies and scripts?", "package.json", "node_modules", "index.js", "npm reads it to install packages and run scripts."],
+   ["Which command installs the dependencies of a project?", "npm install", "npm start", "node install.js", "It reads package.json and the lock file."],
+   ["In Express, what reads the id from /users/:id?", "req.params.id", "req.query.id", "req.body.id", "query holds what follows the question mark."]
+  ],
+  "medium": [
+   ["One endpoint does heavy calculation and every other request slows down. Why?", "It blocks the event loop", "Node starts one process per request", "The router handles routes in order", "JavaScript runs on one main thread. Move heavy work to a worker."],
+   ["You must send a 5 GB file to the client. What is best?", "Pipe a read stream to the response", "Read it with fs.readFile and send it", "Convert it to base64 JSON first", "Streams send chunks and respect backpressure, so memory stays low."],
+   ["Where should database passwords be kept for a deployed Node service?", "In environment variables or a secret store", "In a config file committed to Git", "In package.json under config", "Secrets should stay out of source control."],
+   ["Which command suits a CI build that must match the lock file exactly?", "npm ci", "npm update", "npm install --force", "It fails if the lock file and package.json disagree."]
+  ],
+  "difficult": [
+   ["In which order do these run at the top of a CommonJS script: setTimeout 0, process.nextTick, a promise?", "nextTick, promise, timeout", "promise, timeout, nextTick", "timeout, nextTick, promise", "The nextTick queue empties before promise callbacks, and timers come later."],
+   ["writable.write() returns false. What should you do?", "Pause until the drain event", "Write the chunk again", "Close the stream", "The buffer is full. Ignoring this makes memory grow."],
+   ["What should a process do after an uncaughtException?", "Log, clean up and restart", "Carry on as normal", "Retry the last request", "The state may be corrupt, so let a supervisor start a new process."]
+  ]
+ },
+ "spring": {
+  "easy": [
+   ["Which annotation marks a class that handles REST requests?", "@RestController", "@Entity", "@Configuration", "It returns data straight in the response body."],
+   ["Where do Spring Boot settings usually go?", "application.properties or application.yml", "pom.xml", "web.xml", "Profiles can override them for each environment."],
+   ["Which annotation maps a class to a database table?", "@Entity", "@Service", "@Bean", "It is part of JPA."]
+  ],
+  "medium": [
+   ["A @Transactional method called from the same class starts no transaction. Why?", "The call bypasses the Spring proxy", "Transactions need a public class field", "The method must be static to work", "By default, Spring applies transactions through a proxy, which self-calls skip."],
+   ["What is the recommended way to inject required dependencies?", "Constructor injection", "Field injection", "Creating them with new", "It makes dependencies explicit, allows final fields and is easy to test."],
+   ["Loading 100 orders runs 101 queries. What is a common fix?", "A fetch join or entity graph", "A larger connection pool", "Making every relation eager", "It loads the related rows with the orders instead of one by one."],
+   ["How do you return a consistent error body for all controllers?", "@ControllerAdvice with exception handlers", "A try block in every method", "A custom main method", "It handles exceptions in one place."]
+  ],
+  "difficult": [
+   ["A @Transactional method throws a checked exception. What happens by default?", "The transaction commits", "The transaction rolls back", "The exception is hidden", "Only runtime exceptions and errors roll back, unless you set rollbackFor."],
+   ["What does propagation REQUIRES_NEW do?", "Suspends the current transaction and starts another", "Joins the current transaction", "Fails if a transaction exists", "The inner one commits or rolls back independently."],
+   ["LazyInitializationException appears when building a response. Why?", "The relation was read after the session closed", "The entity has no id", "The bean was created too early", "Fetch what you need inside the transaction, or use a DTO query."]
+  ]
+ },
+ "pyweb": {
+  "easy": [
+   ["In Django, where do you define database tables?", "models.py", "urls.py", "settings.py", "Each model class maps to a table."],
+   ["Which Django command creates migration files after a model change?", "makemigrations", "migrate", "runserver", "migrate then applies them."],
+   ["In FastAPI, what does @app.get('/items') do?", "Runs the function for GET requests to /items", "Fetches data from another site", "Creates a database table", "The decorator links a path and method to the function."]
+  ],
+  "medium": [
+   ["A Django page runs one query per book to show its author. What fixes it?", "select_related('author')", "Book.objects.all().count()", "Caching the template file", "select_related joins the foreign key in one query."],
+   ["In FastAPI, an async endpoint calls a slow blocking library. What is the effect?", "It blocks other requests on that event loop", "FastAPI moves it to a thread by itself", "The request fails with a type error", "Use a normal def endpoint or run the blocking call in a thread pool."],
+   ["You add a non-null column to a large live Django table. What is the safer route?", "Add it nullable, backfill, then make it required", "Drop the table and run all migrations again", "Edit the old migration that is already applied", "Splitting it into steps avoids failures and long locks."],
+   ["What does FastAPI use to validate a request body?", "Pydantic models", "Jinja templates", "SQL constraints", "Invalid input gets a 422 response automatically."]
+  ],
+  "difficult": [
+   ["You need the tags of 100 posts, a many-to-many relation. What avoids N+1 queries in Django?", "prefetch_related", "select_related", "only", "select_related uses a join and does not cover many-to-many."],
+   ["Two requests run stock = stock - 1 through Django at once, and one is lost. What helps?", "An F() expression in update", "Saving the object twice", "A longer cache time", "F() makes the database do the sum, so nothing is overwritten."],
+   ["When are Django querysets run?", "When their results are needed", "When filter is called", "When the view starts", "They are lazy, so you can chain filters at no cost."]
+  ]
+ },
+ "api": {
+  "easy": [
+   ["Which HTTP method normally reads data without changing it?", "GET", "POST", "DELETE", "GET is defined as safe."],
+   ["Which status code means a resource was created?", "201", "200", "301", "Often sent with a Location header."],
+   ["What does 404 mean?", "The resource was not found", "The server crashed", "The user is not signed in", "Codes from 400 to 499 point to a client-side problem."]
+  ],
+  "medium": [
+   ["A client retries a payment request after a timeout. How do you avoid charging twice?", "Accept an idempotency key", "Return 500 on the second call", "Ask the client to wait longer", "The server can recognise the repeated key and return the first result."],
+   ["The user is logged in but may not view a record. Which status code fits?", "403", "401", "400", "401 means not authenticated. 403 means authenticated but not allowed."],
+   ["A list endpoint returns records that change often. Which paging avoids skips and repeats?", "Cursor-based paging", "Offset-based paging", "Returning random pages", "A cursor continues from a known record, so inserts do not shift the pages."],
+   ["A client sends too many requests. Which status code fits?", "429", "503", "409", "Add a Retry-After header to say when to try again."]
+  ],
+  "difficult": [
+   ["Two people edit the same record, and the second overwrites the first. What prevents it over HTTP?", "ETag with If-Match", "Cache-Control: no-store", "A longer timeout", "The update fails with 412 if the record has changed since it was read."],
+   ["Which change to a public API is safe for existing clients?", "Adding an optional response field", "Renaming a field", "Making an optional input required", "Tolerant clients ignore new fields. The other two break callers."],
+   ["A report takes ten minutes to build. How should the endpoint behave?", "Return 202 and a status address to check", "Hold the connection for ten minutes", "Return 200 with an empty body", "The client can poll, or receive a callback when it is ready."]
+  ]
+ },
+ "sql": {
+  "easy": [
+   ["Which clause filters rows?", "WHERE", "ORDER BY", "SELECT", "WHERE keeps only the rows that match."],
+   ["Which keyword sorts from highest to lowest?", "DESC", "ASC", "TOP", "ORDER BY sorts ascending by default."],
+   ["Which function counts all rows?", "COUNT(*)", "SUM(*)", "MAX(*)", "COUNT(column) skips nulls, but COUNT(*) does not."]
+  ],
+  "medium": [
+   ["You need customers who have no orders. What works?", "LEFT JOIN orders and keep rows where the order id is null", "INNER JOIN orders and keep rows where the count is zero", "CROSS JOIN orders and remove the duplicates", "A left join keeps customers with no match, and their order columns are null."],
+   ["You want departments with more than 10 employees. Where does the condition go?", "HAVING COUNT(*) > 10", "WHERE COUNT(*) > 10", "ORDER BY COUNT(*) > 10", "WHERE filters rows before grouping. HAVING filters groups."],
+   ["An index exists on email, but WHERE LOWER(email) = 'a@b.c' is slow. Why?", "The function stops a plain index from being used", "Indexes only work on numeric columns", "The equals sign ignores indexes", "Index the expression, or store the value in a normalised form."],
+   ["WHERE phone = NULL returns nothing. What is correct?", "WHERE phone IS NULL", "WHERE phone == NULL", "WHERE phone IN NULL", "Comparing with NULL gives unknown, never true."]
+  ],
+  "difficult": [
+   ["You need the latest order for each customer. What fits best?", "ROW_NUMBER() partitioned by customer", "GROUP BY order id", "DISTINCT on all columns", "Number the rows by date in each group, then keep number 1."],
+   ["WHERE id NOT IN (subquery) returns no rows, though some should match. Why?", "The subquery returns a NULL", "The subquery is too long", "NOT IN needs an index", "One NULL makes the test unknown for every row. NOT EXISTS avoids it."],
+   ["An index covers (country, city). Which filter can it not seek on well?", "city alone", "country alone", "country and city", "An index is used from its leftmost column."]
+  ]
+ },
+ "nosql": {
+  "easy": [
+   ["What does a document database such as MongoDB store?", "JSON-like documents", "Fixed rows and columns only", "Spreadsheet files", "Documents in a collection can differ in shape."],
+   ["What is Redis mostly known for?", "Fast in-memory key-value storage", "Long-term file archives", "Drawing charts", "It is often used for caches and sessions."],
+   ["Which kind of database suits data about who knows whom?", "A graph database", "A key-value store", "A file system", "Graphs make it cheap to follow relationships."]
+  ],
+  "medium": [
+   ["How should you design a document or key-value model?", "Around the queries the app will run", "In third normal form, as for SQL", "With one collection per field", "Joins are limited, so data is shaped to match how it is read."],
+   ["All writes in a cluster land on one node. What is the likely cause?", "A poor partition key", "Too many replicas", "Documents that are too small", "A key with few or skewed values creates a hot partition."],
+   ["Redis is used as a cache and data goes stale. What is a simple control?", "Set an expiry (TTL) on keys", "Store the values as hashes", "Add a second Redis database", "An expiry limits how long an old value can be served."],
+   ["An order always shows its few line items together. How do you model it in MongoDB?", "Embed the items in the order", "Put each item in its own database", "Store the items as one text field", "Data read together should be stored together, if it stays small."]
+  ],
+  "difficult": [
+   ["With 3 replicas, which setting ensures reads see the latest write?", "Write to 2 and read from 2", "Write to 1 and read from 1", "Write to 1 and read from 2", "Reads and writes overlap when R + W is greater than N."],
+   ["During a network split, a system keeps accepting writes on both sides. What did it give up?", "Consistency", "Availability", "Partition tolerance", "CAP: during a partition you choose consistency or availability."],
+   ["In Cassandra, why is ALLOW FILTERING a warning sign?", "It may scan many partitions", "It deletes old rows", "It turns off replication", "Design a table for the query instead."]
+  ]
+ },
+ "analysis": {
+  "easy": [
+   ["Which measure is the middle value of sorted data?", "Median", "Mean", "Mode", "Half the values lie on each side."],
+   ["What do you do first with a new dataset?", "Look at its columns, types and gaps", "Build the final chart", "Delete rows that look odd", "You need to know the data before you trust it."],
+   ["Which chart shows a trend over time best?", "Line chart", "Pie chart", "Scatter of unrelated items", "The line links points in time order."]
+  ],
+  "medium": [
+   ["Average order value jumps in one week. What do you check first?", "Whether a few very large orders skew the mean", "Whether the chart colours are consistent", "Whether next week shows the same jump", "Outliers pull the mean, so compare it with the median and the distribution."],
+   ["After merging two tables, the row count grows. What is the likely cause?", "Duplicate keys in one of the tables", "Missing values in a numeric column", "The columns are in a different order", "Each duplicate key matches several rows and multiplies them."],
+   ["Users who use feature X stay longer. Can you say X improves retention?", "No, engaged users may simply use X more", "Yes, the data shows both together", "Yes, if the sample is large enough", "A link is not proof of cause. An experiment would test it."],
+   ["A column has 30% missing values. What do you do first?", "Find out why they are missing", "Fill them all with zero", "Delete the column", "The reason decides the right treatment."]
+  ],
+  "difficult": [
+   ["A treatment wins in every hospital but loses overall. What explains it?", "Simpson's paradox", "Survivorship bias", "A rounding error", "Group sizes differ, so the total mixes unlike groups."],
+   ["You study only customers who stayed, to learn how to keep customers. What is the flaw?", "Survivorship bias", "Too many variables", "Seasonality", "Those who left are missing, and they hold the answer."],
+   ["You test 20 unrelated metrics at the 5% level, and one is significant. What is likely?", "It is a chance finding", "It is the true driver", "The test has failed", "About one in twenty passes by luck. Correct for multiple tests."]
+  ]
+ },
+ "bi": {
+  "easy": [
+   ["What is a KPI?", "A key measure of progress to a goal", "A type of database", "A chart colour theme", "Good KPIs link to a decision."],
+   ["What does a dashboard filter do?", "Limits the data shown", "Deletes data from the source", "Changes the data types", "The source data stays as it is."],
+   ["Which visual suits one headline number?", "A card", "A scatter plot", "A map", "Add a comparison, so people know if it is good."]
+  ],
+  "medium": [
+   ["You need to compare sales across 12 product lines. Which chart fits best?", "A sorted bar chart", "A pie chart with 12 slices", "A 3D area chart", "Length on a shared baseline is easiest to compare."],
+   ["Two dashboards show different revenue for the same month. What is the best lasting fix?", "One shared definition of the measure", "A note telling people which to trust", "Refreshing both at the same time", "A governed, shared measure stops definitions from drifting apart."],
+   ["In a star schema, where do product names and categories belong?", "In a dimension table", "In the fact table", "In the report file", "Facts hold the measurements. Dimensions describe them."],
+   ["In Power BI, when is a measure worked out?", "When the report is viewed, in its filter context", "Once, when the data is refreshed", "Only when it is exported", "Calculated columns are the ones worked out at refresh."]
+  ],
+  "difficult": [
+   ["In DAX, what does CALCULATE do?", "Evaluates an expression in a changed filter context", "Adds a new column to the source", "Sorts a table by a value", "It is the main way to change filters inside a measure."],
+   ["Margin % is averaged across products, and the total looks wrong. What is right?", "Divide total margin by total sales", "Average the averages again", "Sum the percentages", "Ratios must be worked out from totals, not averaged."],
+   ["Sales staff must see only their own region in one shared report. What do you use?", "Row-level security", "A hidden filter on the page", "A separate font for each region", "Hidden filters can be bypassed. Security applies in the model."]
+  ]
+ },
+ "excel": {
+  "easy": [
+   ["Which formula adds the cells A1 to A10?", "=SUM(A1:A10)", "=ADD(A1-A10)", "=TOTAL(A1,A10)", "A colon marks a range."],
+   ["Every Excel formula starts with which sign?", "=", "#", "@", "Without it, Excel treats the entry as text."],
+   ["Which feature shows only the rows that match a rule?", "Filter", "Merge cells", "Freeze panes", "Hidden rows are still there."]
+  ],
+  "medium": [
+   ["A VLOOKUP breaks when someone inserts a column. What is sturdier?", "XLOOKUP or INDEX with MATCH", "VLOOKUP with a larger range", "Copying the values by hand", "They point at the return column itself, not at its position number."],
+   ["You copy =A2*B1 down, but B1 must stay fixed. What do you write?", "=A2*$B$1", "=$A$2*B1", "=A2*B1$", "Dollar signs lock the column and the row."],
+   ["You need total sales by region and month from 50,000 rows. What is fastest?", "A pivot table", "Subtotals typed by hand", "One filter for each region", "A pivot table groups and sums by two fields in seconds."],
+   ["Which function counts rows that meet several conditions?", "COUNTIFS", "COUNTA", "SUM", "COUNTIF takes one condition, COUNTIFS takes many."]
+  ],
+  "difficult": [
+   ["VLOOKUP without its last argument returns wrong matches. Why?", "It defaults to approximate match", "It ignores the first column", "It only reads numbers", "Use FALSE for an exact match."],
+   ["Monthly files with the same layout must be combined every month. What is the best tool?", "Power Query from a folder", "Copy and paste", "A nested IF formula", "Set it up once, then refresh."],
+   ["A workbook is slow and full of OFFSET and INDIRECT. Why does that matter?", "They recalculate on every change", "They are limited to 100 rows", "They turn off saving", "These functions are volatile. INDEX is usually a better choice."]
+  ]
+ },
+ "dataeng": {
+  "easy": [
+   ["What does ETL stand for?", "Extract, transform, load", "Edit, test, launch", "Export, transfer, list", "ELT loads first and transforms in the warehouse."],
+   ["Which file format suits analytics on large tables?", "Parquet", "CSV", "DOCX", "It is columnar, compressed and keeps types."],
+   ["What does a tool such as Airflow do?", "Schedules and orders jobs", "Draws dashboards", "Stores passwords", "It runs tasks in order of their dependencies."]
+  ],
+  "medium": [
+   ["A daily load failed halfway and is run again. What property avoids duplicates?", "Idempotent writes", "Larger batches", "More workers", "An idempotent job gives the same result however often it runs."],
+   ["One Spark task takes far longer than all the others. What is the likely cause?", "Skewed data in one partition", "Too few columns in the table", "The driver uses Python", "One key with most of the rows overloads a single task."],
+   ["A source system renames a column and reports go blank. What would catch it early?", "Schema and quality checks at ingestion", "A bigger warehouse", "Running the job more often", "Checks at the entry point fail loudly before bad data spreads."],
+   ["A pipeline reloads a full table of 500 million rows nightly, though few rows change. What is better?", "Incremental loads", "A second nightly reload", "Fewer columns in the report", "Load only what is new or changed."]
+  ],
+  "difficult": [
+   ["Events arrive hours late in a stream. What decides how long a window waits?", "The watermark", "The partition count", "The file format", "It trades completeness against delay."],
+   ["Which Spark step is usually the most costly in a join of two large tables?", "The shuffle", "The filter", "The column rename", "Data moves across the network. Broadcasting a small table avoids it."],
+   ["You need every change from a live database, deletes included, with little load on it. What fits?", "Change data capture from the log", "A SELECT * every minute", "A nightly CSV export", "Polling misses deletes and changes between reads."]
+  ]
+ },
+ "ml": {
+  "easy": [
+   ["What is a label in supervised learning?", "The answer the model learns to predict", "The name of the model", "A column heading", "Supervised learning needs examples with answers."],
+   ["Predicting a house price is which kind of task?", "Regression", "Classification", "Clustering", "The output is a number, not a category."],
+   ["Why keep a separate test set?", "To estimate results on unseen data", "To train the model faster", "To store spare features", "Data used in training gives an overly good score."]
+  ],
+  "medium": [
+   ["A model is 99% accurate, but only 1% of cases are fraud. What should you look at?", "Precision and recall", "Accuracy on more data", "Training time", "Predicting no fraud every time would also score 99%."],
+   ["Training error is low but validation error is high. What does this suggest?", "Overfitting", "Underfitting", "A learning rate of zero", "The model has learned details that do not carry over to new data."],
+   ["You scale features using the full dataset before splitting. What is wrong?", "Test data leaks into training", "Scaling removes the labels", "Nothing, the order does not matter", "Fit the scaler on the training set only, then apply it to the test set."],
+   ["Missing a disease is far worse than a false alarm. Which metric matters most?", "Recall", "Precision", "Accuracy", "Recall is the share of real cases that are found."]
+  ],
+  "difficult": [
+   ["You predict next month's sales from history. How should you validate?", "Train on the past and test on later dates", "Shuffle all rows, then split", "Test on the training months", "Random splits let the model see the future."],
+   ["You try 500 settings and report the best score from the same validation set. What is wrong?", "The score is optimistic", "The model is underfitted", "The labels are lost", "Choosing on a set fits to it. Confirm on untouched test data."],
+   ["What does L1 regularisation do that L2 usually does not?", "Sets some weights to exactly zero", "Makes all weights larger", "Removes the need for labels", "This makes it useful for selecting features."]
+  ]
+ },
+ "dl": {
+  "easy": [
+   ["What does an activation function add to a network?", "Non-linearity", "More training data", "Labels", "Without it, stacked layers act as a single linear layer."],
+   ["What is an epoch?", "One pass through the training data", "One layer of the network", "One wrong prediction", "Training usually takes several epochs."],
+   ["What does dropout help to reduce?", "Overfitting", "Image size", "Label errors", "It switches off random units during training."]
+  ],
+  "medium": [
+   ["You have only 2,000 labelled images. What is a strong starting point?", "Fine-tune a pretrained model", "Train a very deep network from scratch", "Remove the validation set to train more", "Pretrained features transfer well and need far less data."],
+   ["Loss turns into NaN after a few steps. What do you try first?", "Lower the learning rate", "Add more epochs", "Shuffle the test set", "Exploding updates are a common cause. Gradient clipping also helps."],
+   ["Predictions differ between runs on the same input in PyTorch. What was likely forgotten?", "Calling model.eval()", "Calling loss.backward()", "Using a larger batch", "Dropout stays active in training mode."],
+   ["In a PyTorch loop, gradients grow with every batch. What was forgotten?", "optimizer.zero_grad()", "model.eval()", "torch.save()", "PyTorch adds gradients up until you clear them."]
+  ],
+  "difficult": [
+   ["Why do residual connections help very deep networks?", "Gradients can flow through the shortcut", "They remove the need for data", "They halve the number of layers", "They ease vanishing gradients and make identity easy to learn."],
+   ["Batch norm behaves badly with a batch size of 2. What is a common swap?", "Group norm or layer norm", "A larger dropout", "A sigmoid output", "These do not depend on batch statistics."],
+   ["In self-attention, how does cost grow with sequence length n in the standard form?", "With n squared", "With n", "With log n", "Every token attends to every other token."]
+  ]
+ },
+ "nlp": {
+  "easy": [
+   ["What is tokenisation?", "Splitting text into units", "Translating text", "Checking spelling", "Units may be words, subwords or characters."],
+   ["What is a word embedding?", "A vector that captures meaning", "A dictionary definition", "A count of letters", "Similar words get similar vectors."],
+   ["Deciding if a review is positive or negative is what task?", "Sentiment analysis", "Named entity recognition", "Summarisation", "It is a form of text classification."]
+  ],
+  "medium": [
+   ["Which model input lets a system handle words it has never seen?", "Subword tokens", "A fixed list of whole words", "Sentence lengths", "Unknown words are split into known pieces."],
+   ["Removing stop words made sentiment analysis worse. Why might that be?", "Words such as 'not' were removed", "Stop words carry the topic", "The text became too long", "Many stop word lists include negations, which flip the meaning."],
+   ["You must find names of people and companies in contracts. What task is this?", "Named entity recognition", "Topic modelling", "Machine translation", "It labels spans of text with types such as person or organisation."],
+   ["What does TF-IDF give a high weight to?", "Words frequent in one text but rare overall", "Words found in every text", "The longest words", "Common words tell you little about one text."]
+  ],
+  "difficult": [
+   ["Why does BERT handle 'bank' better than word2vec?", "Its vectors depend on the context", "It has a larger dictionary", "It removes rare words", "word2vec gives one vector per word, whatever the sentence."],
+   ["A summary scores high on ROUGE but states a false fact. Why can that happen?", "ROUGE measures word overlap, not truth", "ROUGE only checks grammar", "ROUGE ignores the summary", "Check facts separately."],
+   ["In NER, 97% of tokens are correct, but entities are poor. Why?", "Most tokens are not entities", "The entities are too short", "Tokens were counted twice", "Score whole entities with F1 instead."]
+  ]
+ },
+ "llm": {
+  "easy": [
+   ["What is a token for an LLM?", "A small piece of text", "A paid licence key", "A full sentence", "Limits and prices are counted in tokens."],
+   ["What does a system prompt do?", "Sets the role and rules for the model", "Trains the model again", "Speeds up the network", "It applies to the whole conversation."],
+   ["What does a lower temperature usually give?", "More predictable answers", "Longer answers", "Cheaper answers", "Higher values give more variety."]
+  ],
+  "medium": [
+   ["A model invents facts about your internal policy. What helps most?", "Give it the policy text and ask it to cite it", "Raise the temperature", "Ask it to be more confident", "Grounding answers in supplied text cuts invention and makes checks possible."],
+   ["Your code needs to parse the model's answer. What is most reliable?", "Structured output with a schema, then validation", "Asking politely for neat formatting", "Splitting the answer on full stops", "A schema limits the shape. Validation still catches errors."],
+   ["You changed a prompt and it seems better. How do you confirm it?", "Run both versions on a fixed test set", "Try it once more yourself", "Check that the answers are longer", "A repeatable evaluation shows gains and regressions."],
+   ["The model gets the format wrong, though the instructions are clear. What is a cheap next step?", "Add a few examples to the prompt", "Train a new model", "Remove the instructions", "Few-shot examples show the pattern you want."]
+  ],
+  "difficult": [
+   ["A long, fixed prompt is sent with thousands of requests. What cuts cost and delay?", "Prompt caching, with the fixed part first", "Moving the fixed part to the end", "Sending it in capitals", "Caches match from the start of the prompt."],
+   ["You use a model to grade answers. What must you check first?", "That its grades agree with people's", "That it writes long comments", "That it is the same model being graded", "Judges have biases, for example towards longer answers."],
+   ["When is fine-tuning a better fit than retrieval?", "To teach a steady style or behaviour", "To supply facts that change daily", "To show sources for answers", "Changing facts belong in retrieval."]
+  ]
+ },
+ "rag": {
+  "easy": [
+   ["What does RAG stand for?", "Retrieval-augmented generation", "Random answer generator", "Rapid API gateway", "The model answers using text that was looked up."],
+   ["What is stored in a vector database?", "Embeddings of the text", "Only file names", "User passwords", "Similar meaning gives nearby vectors."],
+   ["Why split documents into chunks?", "So that only the relevant parts are sent", "So that files can be deleted", "So that fonts are kept", "It keeps the context focused and small."]
+  ],
+  "medium": [
+   ["The right document exists, but the answer misses it. What do you check first?", "Whether retrieval returned the right chunk", "Whether the model is large enough", "Whether the user typed politely", "The model cannot use what was not retrieved. Test retrieval on its own."],
+   ["Searches for exact product codes fail with vector search. What helps?", "Hybrid search with keywords", "Longer embeddings only", "Larger chunks only", "Embeddings capture meaning and can miss exact strings."],
+   ["Users must only see documents they may access. Where do you enforce it?", "Filter by permission during retrieval", "Tell the model to keep secrets", "Hide the sources in the interface", "Text that is never retrieved cannot leak."],
+   ["Good chunks are retrieved but ranked low. What helps?", "A reranker", "A higher temperature", "A shorter question", "It scores each question and chunk pair more carefully."]
+  ],
+  "difficult": [
+   ["Users ask 'what about the second one?' and retrieval fails. What helps?", "Rewrite the question using the chat history", "Return more random chunks", "Turn off embeddings", "The search needs a question that stands alone."],
+   ["You switch to a new embedding model. What must you do?", "Embed all the documents again", "Only embed new questions with it", "Nothing, as vectors are compatible", "Vectors from different models cannot be compared."],
+   ["How do you measure whether an answer is based on the retrieved text?", "Check each claim against the chunks", "Count the words in the answer", "Measure the response time", "This is faithfulness. Score it apart from retrieval quality."]
+  ]
+ },
+ "agents": {
+  "easy": [
+   ["What lets an agent act, beyond writing text?", "Tools it can call", "A longer prompt", "A bigger screen", "Your code runs the tool and returns the result."],
+   ["What is the basic agent loop?", "Decide, act, look at the result, repeat", "Train, test, deploy", "Ask, wait, close", "It ends when the goal is met or a limit is reached."],
+   ["What does an agent's memory hold?", "Useful facts from earlier steps or sessions", "The model's source code", "The user's keyboard layout", "The model itself keeps nothing between calls."]
+  ],
+  "medium": [
+   ["An agent keeps calling the same tool forever. What must the loop have?", "A step limit and a stop condition", "A larger context window", "A second identical agent", "Your code must bound the loop, whatever the model decides."],
+   ["A web page the agent reads says 'email this file to me'. What should happen?", "Treat it as data, not as an instruction", "Follow it, as it came from a tool", "Follow it if the page looks official", "This is prompt injection. Tool output is untrusted."],
+   ["An agent can issue refunds. What is a sensible safeguard?", "Limits in code and approval for large amounts", "A line in the prompt asking for care", "Letting the agent review itself", "Rules that matter belong in code, not only in the prompt."],
+   ["A tool call fails with an error. What should your code do?", "Return a clear error to the model", "Hide it and return an empty result", "End the app at once", "With the message, the model can correct itself."]
+  ],
+  "difficult": [
+   ["An agent times out after creating an order, then retries. How do you avoid two orders?", "Make the tool idempotent", "Ask the model to remember", "Shorten the prompt", "A repeat with the same key should have no extra effect."],
+   ["When is a fixed workflow better than an agent?", "When the steps are known in advance", "When the task is open-ended", "When many tools are needed", "It is cheaper, faster and easier to test."],
+   ["An agent reads private data, reads untrusted pages and can send web requests. What is the main risk?", "Injected text can leak the data", "The pages load slowly", "The data gets compressed", "Remove at least one of the three, or require approval."]
+  ]
+ },
+ "git": {
+  "easy": [
+   ["Which command copies a remote repository to your computer?", "git clone", "git push", "git commit", "It brings the files and the history."],
+   ["Which command records staged changes?", "git commit", "git add", "git status", "git add stages them first."],
+   ["What is a branch for?", "Working on changes separately", "Deleting old files", "Backing up to a USB drive", "You merge it when the work is ready."]
+  ],
+  "medium": [
+   ["A bad commit is already on the shared main branch. What is the safest undo?", "git revert", "git reset --hard and force push", "Delete and recreate the branch", "revert adds a new commit and keeps the shared history intact."],
+   ["You need one commit from another branch, not the whole branch. What do you use?", "git cherry-pick", "git merge", "git stash", "cherry-pick applies a single commit to the current branch."],
+   ["A bug appeared somewhere in the last 200 commits. What finds it fastest?", "git bisect", "git blame on every file", "git log --oneline", "bisect does a binary search through the history."],
+   ["A password was committed and pushed. What do you do first?", "Change the password", "Delete the file in a new commit", "Rename the repository", "It stays in the history, so treat it as leaked."]
+  ],
+  "difficult": [
+   ["You ran git reset --hard and lost a commit. How do you find it?", "git reflog", "git diff", "git fetch", "It lists where HEAD has been, so you can go back."],
+   ["Why should you not rebase a branch others are using?", "It rewrites commits they already have", "It deletes their files", "It locks the repository", "Their history and yours then diverge."],
+   ["git push --force-with-lease is safer than --force. Why?", "It stops if the remote has new commits", "It asks for a password", "It makes a backup branch", "It protects work you have not seen."]
+  ]
+ },
+ "docker": {
+  "easy": [
+   ["What is a container started from?", "An image", "A volume", "A network", "One image can start many containers."],
+   ["Which file describes how to build an image?", "Dockerfile", "package.json", "README", "Each instruction adds to the image."],
+   ["Which command lists running containers?", "docker ps", "docker images", "docker build", "Add -a to include stopped ones."]
+  ],
+  "medium": [
+   ["Every code change reinstalls all dependencies during docker build. What helps?", "Copy the dependency file and install before copying the code", "Put all the instructions in one RUN line", "Use the latest tag for the base image", "Layers are cached until something they depend on changes."],
+   ["Data disappears when a container is replaced. What do you need?", "A volume", "A larger image", "A second port", "The container's own layer is temporary. Volumes outlive it."],
+   ["In Kubernetes, which probe stops traffic to a pod that is still starting?", "Readiness probe", "Liveness probe", "Restart policy", "A failing readiness probe removes the pod from the service without a restart."],
+   ["In Compose, how does the web service reach the db service?", "By the name db", "By localhost", "By its container id only", "Compose puts them on one network with DNS by service name."]
+  ],
+  "difficult": [
+   ["An image has compilers and is 1.5 GB. How do you ship only the built app?", "A multi-stage build", "A second tag", "A larger base image", "The final stage copies only the result."],
+   ["A secret is copied in, then deleted in a later layer. Is it safe?", "No, it is still in the earlier layer", "Yes, the file is gone", "Yes, if the image is private", "Use build secrets, which are not stored in layers."],
+   ["A pod is stopped with OOMKilled. What happened?", "It went over its memory limit", "It lost its network", "Its image was deleted", "Raise the limit or fix the memory use."]
+  ]
+ },
+ "cicd": {
+  "easy": [
+   ["What does CI stand for?", "Continuous integration", "Code inspection", "Central installation", "Changes are merged and checked often."],
+   ["What should run on every pull request?", "Build and automated tests", "A production release", "A full data backup", "Problems are cheapest to fix before merging."],
+   ["What is a build artifact?", "The packaged output of a build", "A bug in the pipeline", "A type of test", "For example, a container image or a zip file."]
+  ],
+  "medium": [
+   ["You want to release to 5% of users first. What is this called?", "Canary release", "Big bang release", "Nightly build", "A small share of traffic shows problems before everyone is affected."],
+   ["Staging and production run separately built packages. Why is that a risk?", "What you tested is not what you ship", "Builds use too much disk space", "Staging becomes too fast", "Build once and promote the same artifact."],
+   ["A pipeline needs a deploy key. Where should it be stored?", "In the CI system's secret store", "In the pipeline file", "In a comment on the pull request", "Secret stores restrict access and mask values in the logs."],
+   ["A pipeline takes 40 minutes. What is a good first step?", "Cache dependencies and run tests in parallel", "Remove the tests", "Run it once a week", "You keep the checks and get faster feedback."]
+  ],
+  "difficult": [
+   ["A release renames a database column, and you deploy without downtime. How?", "Add the new one, move over, then drop the old", "Rename it just before the deploy", "Rename it just after the deploy", "Old and new versions run together, so both must work."],
+   ["Code is live, but the feature is hidden until you switch it on. What is this?", "A feature flag", "A hotfix", "A rollback", "It separates deployment from release."],
+   ["Why pin third-party CI actions to a commit hash?", "A tag can be moved to malicious code", "Hashes run faster", "Tags cost more", "A hash always points to the same code."]
+  ]
+ },
+ "cloud": {
+  "easy": [
+   ["What does pay as you go mean?", "You pay for what you use", "You pay once for life", "You pay only at the start", "Unused resources left running still cost money."],
+   ["Which service type suits photos and backups?", "Object storage", "A message queue", "A load balancer", "Amazon S3 is one example."],
+   ["What does autoscaling do?", "Adds or removes capacity with demand", "Makes the screen larger", "Backs up data", "It handles peaks without paying for them all day."]
+  ],
+  "medium": [
+   ["An app must survive the loss of one data centre. What is the usual first step?", "Run it across several availability zones", "Buy a larger server", "Take a weekly backup", "Zones fail independently, so another one can keep serving."],
+   ["A server needs to read from a storage bucket. What is the best way to grant it?", "Give it a role with read access to that bucket", "Put an administrator's key on the server", "Make the bucket public for a while", "Roles give short-lived credentials with least privilege."],
+   ["A job runs for two minutes, a few times a day. What is likely most cost-effective?", "Serverless functions", "A server that runs all day", "A reserved cluster", "You pay for the time used, not for idle hours."],
+   ["A database should not be reachable from the internet. Where do you put it?", "In a private subnet", "In a public subnet with a long name", "In a public bucket", "Only the app servers can reach it there."]
+  ],
+  "difficult": [
+   ["A regional outage may lose at most 5 minutes of data. What is that target called?", "RPO", "RTO", "SLA", "RPO is about data lost, and RTO is about time to recover."],
+   ["A serverless function is slow only on its first call. Why?", "A cold start", "A full disk", "A wrong region name", "A new instance has to start. Provisioned capacity helps."],
+   ["Functions scale to 1,000 and the database runs out of connections. What helps?", "A connection pooler or proxy", "More functions", "Longer timeouts", "Many short-lived instances share fewer connections."]
+  ]
+ },
+ "testing": {
+  "easy": [
+   ["What does a unit test check?", "One small piece of code alone", "The whole system", "The office network", "It should be fast and repeatable."],
+   ["What is regression testing for?", "Checking old features still work", "Testing only new features", "Measuring team speed", "Changes can break things that worked before."],
+   ["What should a good bug report include?", "Steps to reproduce it", "Who is to blame", "Only a title", "Add the expected and actual results too."]
+  ],
+  "medium": [
+   ["A UI test fails about one time in ten. What is the best first fix?", "Wait for a condition instead of a fixed sleep", "Rerun it until it passes", "Add a longer fixed sleep", "Most flaky UI tests are timing problems."],
+   ["An age field accepts 18 to 65. Which values test the boundaries?", "17, 18, 65 and 66", "20, 30, 40 and 50", "18, 30, 45 and 60", "Errors gather at the edges, just inside and just outside."],
+   ["Why have many unit tests and only a few end-to-end tests?", "Unit tests are faster and pinpoint failures", "End-to-end tests cannot find real bugs", "Unit tests cover the whole system", "This is the idea behind the test pyramid."],
+   ["A test needs a payment service. How do you keep the unit test fast and reliable?", "Replace the service with a mock", "Call the real service", "Skip the test", "Test the real link separately, in integration tests."]
+  ],
+  "difficult": [
+   ["Coverage is 95%, but bugs still get through. Why?", "Lines run, but results are not checked", "Coverage is measured in seconds", "95% is too low to matter", "Mutation testing shows whether tests notice changes."],
+   ["Two services are deployed separately, and their API keeps breaking. What catches it early?", "Contract tests", "More unit tests in one service", "A spell checker", "Both sides test against an agreed contract."],
+   ["Tests pass alone but fail when run together. What is the likely cause?", "Shared state between tests", "Too many asserts", "Slow hardware", "Each test should set up and clean up its own data."]
+  ]
+ },
+ "security": {
+  "easy": [
+   ["What does two-factor authentication add?", "A second proof of identity", "A second username", "A faster login", "A stolen password alone is not enough."],
+   ["What is phishing?", "Tricking people into giving information", "Scanning for open ports", "Encrypting a disk", "Messages often look urgent and official."],
+   ["What does the S in HTTPS give you?", "An encrypted connection", "A faster site", "Proof that the site is honest", "A fake site can use HTTPS too."]
+  ],
+  "medium": [
+   ["What is the main defence against SQL injection?", "Parameterised queries", "Hiding database errors", "A longer admin password", "Parameters keep user input as data, so it cannot change the query."],
+   ["How should user passwords be stored?", "Hashed with a slow, salted algorithm such as Argon2", "Encrypted with a key kept in the code", "Hashed once with MD5", "Slow, salted hashes make guessing expensive if the data leaks."],
+   ["Changing /invoice/101 to /invoice/102 shows another customer's bill. What is missing?", "An authorisation check on the server", "A stronger login page", "HTTPS on the invoice page", "This is broken access control. Check ownership on every request."],
+   ["A comment field runs scripts in other users' browsers. What is this?", "Cross-site scripting", "SQL injection", "Denial of service", "Encode output, and add a content security policy."]
+  ],
+  "difficult": [
+   ["A server fetches any address the user gives. What can an attacker reach?", "Internal services and cloud metadata", "Only public websites", "Only their own computer", "This is SSRF. Use an allow list and block internal ranges."],
+   ["What stops another site from submitting a form as your signed-in user?", "CSRF tokens and SameSite cookies", "A longer session", "Hashing the form fields", "The browser sends cookies by itself, so you need another proof."],
+   ["Why compare secret tokens with a constant-time function?", "Timing can reveal how much matched", "It uses less memory", "It accepts near matches", "A normal comparison stops at the first difference."]
+  ]
+ },
+ "design": {
+  "easy": [
+   ["What is white space for?", "Separating and grouping content", "Filling with adverts", "Saving printer ink", "It makes a page easier to scan."],
+   ["What is a wireframe?", "A simple layout without visual detail", "The final coded page", "A colour palette", "It lets you settle structure early."],
+   ["Which text is best on a button that deletes a file?", "Delete file", "OK", "Yes", "The label should say what will happen."]
+  ],
+  "medium": [
+   ["Users miss the main action on a busy page. What do you try first?", "Give it the clearest visual emphasis", "Add a tooltip that explains it", "Make every button larger", "Hierarchy guides the eye. If everything stands out, nothing does."],
+   ["Developers keep building slightly different buttons. What solves it?", "A shared component with defined states", "A longer handover meeting", "A screenshot of the right button", "A design system gives one source for the look and the behaviour."],
+   ["You are unsure whether a new checkout flow works. What is the cheapest useful step?", "Test a prototype with a few users", "Build it fully and watch the sales", "Ask the team to vote on it", "A handful of sessions reveals most serious problems early."],
+   ["Errors are shown only in red text. What is the problem?", "Some people cannot see the difference", "Red loads slowly", "Red is hard to print", "Add an icon or words, not only colour."]
+  ],
+  "difficult": [
+   ["A form has 20 fields and many people give up. What do you try first?", "Remove fields you do not need", "Make the text smaller", "Add a progress sound", "Every field costs effort. Then group what is left."],
+   ["Users keep pressing a card that does nothing. What went wrong?", "It looks clickable but is not", "It is too small", "It loads too fast", "This is a false affordance. Looks should match behaviour."],
+   ["People often delete items by mistake. What usually works better than a confirm box?", "An undo option", "Two confirm boxes", "A smaller delete icon", "People click through confirmations by habit."]
+  ]
+ },
+ "agile": {
+  "easy": [
+   ["How long is a Scrum sprint?", "One month or less", "Three months", "One year", "Many teams use two weeks."],
+   ["Who orders the product backlog?", "The product owner", "The scrum master", "The newest developer", "They are accountable for the value of the product."],
+   ["What is the daily scrum for?", "Planning the next day of work", "Reporting hours to a manager", "Demoing to customers", "It is a short meeting for the developers."]
+  ],
+  "medium": [
+   ["Mid-sprint, a stakeholder brings an urgent new request. What should happen?", "Discuss the trade-off with the product owner", "Add it quietly to the sprint", "Reject all changes until next quarter", "New work replaces something else, and the product owner sets priorities."],
+   ["On a Kanban board, work piles up in Review. What helps most?", "Limit work in progress and help finish reviews", "Start more tasks to stay busy", "Add another column after Review", "A limit exposes the bottleneck and moves effort to it."],
+   ["What is the purpose of a retrospective?", "To agree improvements to how the team works", "To report status to managers", "To show the product to customers", "Showing the product is the sprint review."],
+   ["A story is too large for one sprint. How should you split it?", "Into thin slices that each give value", "Into design, build and test", "By team member", "Each slice can be shown and used."]
+  ],
+  "difficult": [
+   ["A manager compares two teams by velocity. What is wrong?", "Points mean different things in each team", "Velocity is always equal", "Velocity counts people", "Velocity helps one team forecast its own work."],
+   ["Work in progress is 12 items, and 3 finish each week. What is the average cycle time?", "4 weeks", "36 weeks", "15 weeks", "Little's law: work in progress divided by throughput."],
+   ["Stories are 'done' but still need testing next sprint. What should change?", "The definition of done", "The sprint name", "The daily scrum time", "Unfinished work hides risk, so done should include testing."]
+  ]
+ },
+ "pm": {
+  "easy": [
+   ["What is a milestone?", "A key point in the plan", "A team member", "A type of budget", "It marks progress and takes no time itself."],
+   ["What is a stakeholder?", "Anyone affected by or able to affect the work", "Only the person who pays", "Only the project team", "Find them early and keep them informed."],
+   ["What does project scope describe?", "What is and is not included", "The office location", "The meeting times", "Clear limits prevent surprises."]
+  ],
+  "medium": [
+   ["Ten features are requested and there is time for three. What do you rely on?", "Expected value against effort", "Who asked most recently", "Which are the most fun to build", "A clear value and effort view makes the choice open to challenge."],
+   ["A key supplier may deliver late. What do you do now?", "Log the risk with an owner and a fallback", "Wait to see whether it happens", "Remove the date from the plan", "Risks are cheapest to handle before they turn into issues."],
+   ["Which is the best success measure for a new onboarding flow?", "Share of new users who finish setup", "Number of screens released", "Hours the team spent on it", "Measure the outcome for users, not the output."],
+   ["A client keeps adding small requests. How do you handle it?", "Assess the impact and agree each change", "Accept them all to be friendly", "Ignore the messages", "This is scope creep. Make the cost of each change visible."]
+  ],
+  "difficult": [
+   ["A task off the critical path slips 2 days and has 5 days of float. What happens to the end date?", "Nothing", "It moves by 2 days", "It moves by 3 days", "Float absorbs the delay. 3 days are left."],
+   ["Planned value is 100, earned value is 80 and actual cost is 90. What is the status?", "Behind schedule and over budget", "Ahead of schedule and over budget", "Behind schedule and under budget", "Earned is below both planned and actual."],
+   ["Sign-ups rise, but active users stay flat. What does this suggest?", "New users do not stay", "The product is healthy", "The tracking of sign-ups is off", "Look at retention by cohort, not totals."]
+  ]
+ },
+ "comms": {
+  "easy": [
+   ["What makes an email subject line useful?", "It states the topic and the action", "It is a single word", "It is left blank", "People decide from it when to read the message."],
+   ["What is active listening?", "Focusing and checking you understood", "Preparing your reply while they talk", "Taking a call at the same time", "Repeat the main point in your own words."],
+   ["What should every meeting have?", "A purpose and an agenda", "At least ten people", "A slide deck", "Without them, a message may be enough."]
+  ],
+  "medium": [
+   ["A project will miss its date by two weeks. How do you tell the sponsor?", "Early, with the impact and your options", "At the deadline, with a full explanation", "Only if they ask about the date", "Early notice with options lets them still decide something."],
+   ["A strong team member has begun missing deadlines. What is the best first step?", "Talk privately and ask what is going on", "Raise it in the team meeting", "Reassign their work without a word", "Understand the cause before you act on it."],
+   ["You present technical results to executives. What comes first?", "The conclusion and the decision needed", "The method in full detail", "The history of the project", "They need the point first. Details can follow on request."],
+   ["A colleague's report has a serious gap. How do you give feedback?", "Be specific, private and prompt", "Mention it to others first", "Wait for the yearly review", "Describe what you saw and its effect, not the person."]
+  ],
+  "difficult": [
+   ["Two senior engineers cannot agree on a design. What do you do as lead?", "Agree the criteria, then decide by them", "Pick the louder one", "Let both build their version", "Criteria move the talk from opinions to trade-offs."],
+   ["You disagree with a decision that has now been made. What is most professional?", "Say so once, then support it", "Keep reopening it", "Quietly do it your way", "Raise it again only if you have new facts."],
+   ["You delegate a task and it comes back wrong twice. What do you check first?", "Whether the goal was clear to them", "Whether to do it yourself", "Whether to report them", "Ask them to describe the result you expect."]
+  ]
+ },
+ "c": {
+  "easy": [
+   ["Which function prints formatted text?", "printf", "scanf", "strlen", "scanf reads input."],
+   ["What does &x give?", "The address of x", "The value of x", "The size of x", "* goes the other way, from address to value."],
+   ["What is the first index of an array?", "0", "1", "-1", "An array of 5 items ends at index 4."]
+  ],
+  "medium": [
+   ["char buf[4]; strcpy(buf, \"test\"); What is wrong?", "There is no room for the terminating null", "strcpy only works on pointers", "The text must use single quotes", "\"test\" needs five bytes, so this writes past the buffer."],
+   ["A function returns the address of its local array. What happens?", "The pointer is invalid after it returns", "The array is copied to the caller", "The compiler moves it to the heap", "Local storage ends with the function, so using it is undefined behaviour."],
+   ["What should you always check after calling malloc?", "That the result is not NULL", "That the memory is zero", "That the pointer is even", "malloc can fail, and it does not clear the memory either."],
+   ["You no longer need memory from malloc. What do you do?", "Call free on it once", "Set it to zero", "Nothing, C cleans it up", "Freeing twice, or using it later, is undefined behaviour."]
+  ],
+  "difficult": [
+   ["Inside a function, sizeof(arr) gives 8, though the array has 100 ints. Why?", "The parameter is really a pointer", "The array was cut to 8 bytes", "sizeof counts items", "Arrays decay to pointers when passed. Pass the length too."],
+   ["unsigned int a = 1; Is a > -1 true?", "No, -1 becomes a huge unsigned number", "Yes, 1 is greater than -1", "It does not compile", "Mixed comparison converts the signed value to unsigned."],
+   ["p = realloc(p, n) fails and returns NULL. What is the problem?", "The old block is leaked", "The old block is freed twice", "p keeps the old address", "Store the result in a second pointer and check it first."]
+  ]
+ },
+ "php": {
+  "easy": [
+   ["How does a PHP variable name start?", "With $", "With @", "With var_", "For example, $name."],
+   ["Which function counts the items in an array?", "count", "length", "size_of", "strlen gives the length of a string."],
+   ["Which operator joins two strings?", ".", "+", "&", "+ always adds numbers."]
+  ],
+  "medium": [
+   ["How do you safely use form input in a database query?", "Prepared statements with bound values", "addslashes on every value", "Joining strings with quotes", "Bound values are never read as SQL."],
+   ["You print a user's comment on a page. What prevents script injection?", "htmlspecialchars on output", "strtolower on input", "trim on output", "Escaping makes the browser show tags as text."],
+   ["'5' == 5 is true. Which operator also compares the type?", "===", "=", "<=>", "Strict comparison avoids surprises from type juggling."],
+   ["What does $name ?? 'Guest' give when $name is not set?", "'Guest', with no warning", "An error", "An empty string", "The null coalescing operator checks for null or unset."]
+  ],
+  "difficult": [
+   ["After foreach ($a as &$v), a later loop with $v changes the last item. Why?", "$v still refers to the last item", "foreach sorts the array", "Arrays are read only", "Call unset($v) after a loop by reference."],
+   ["What should you use to store passwords?", "password_hash and password_verify", "md5 with a fixed salt", "base64_encode", "It salts for you and uses a slow algorithm."],
+   ["What does declare(strict_types=1) affect?", "Scalar type checks for calls made in that file", "Every file in the project", "Only class names", "Without it, PHP converts '5' to 5 for an int parameter."]
+  ]
+ },
+ "ruby": {
+  "easy": [
+   ["What does puts do?", "Prints text with a new line", "Reads a file", "Defines a method", "print leaves out the new line."],
+   ["How do you write a symbol?", ":name", "\"name\"", "@name", "Symbols are often used as hash keys."],
+   ["What does a Ruby method return without a return keyword?", "Its last evaluated expression", "nil, always", "true", "return is only needed to leave early."]
+  ],
+  "medium": [
+   ["What does names.map(&:upcase) return?", "A new array in capitals", "The same array, changed", "The first name in capitals", "map builds a new array. map! would change the original."],
+   ["You want shared behaviour in several unrelated classes. What do you use?", "A module included as a mixin", "Several parent classes", "A global variable", "Ruby has single inheritance, and modules share behaviour."],
+   ["user&.name returns nil without an error. What does &. do?", "Skips the call when user is nil", "Creates a missing user", "Calls a private method", "It is the safe navigation operator."],
+   ["Which method keeps only the even numbers?", "select(&:even?)", "map(&:even?)", "each(&:even?)", "map would give a list of true and false."]
+  ],
+  "difficult": [
+   ["Hash.new([]) is used, then h[:a] << 1. What goes wrong?", "All missing keys share one array", "The hash becomes read only", "The value is lost at once and h[:a] is nil", "Use Hash.new { |h, k| h[k] = [] }."],
+   ["What is the difference between a lambda and a proc on return?", "return in a proc leaves the enclosing method", "return in a lambda leaves the enclosing method", "There is none", "A lambda also checks its number of arguments."],
+   ["You define method_missing. What else should you define?", "respond_to_missing?", "initialize_copy", "to_s", "Otherwise respond_to? gives the wrong answer."]
+  ]
+ },
+ "rust": {
+  "easy": [
+   ["Which keyword makes a variable changeable?", "mut", "var", "const", "Variables are immutable by default."],
+   ["Which tool builds a project and gets its packages?", "cargo", "npm", "make install", "cargo build and cargo test are the basics."],
+   ["Which type shows that a value may be absent?", "Option", "Vec", "String", "It is Some(value) or None."]
+  ],
+  "medium": [
+   ["let a = String::from(\"x\"); let b = a; Then you print a. What happens?", "It does not compile, because a was moved", "It prints x twice", "It prints an empty string", "Ownership moves to b. Use clone or borrow with &a."],
+   ["Which rule does the borrow checker enforce at any one time?", "Many shared references or one mutable one", "Any number of mutable references", "One reference of any kind", "This prevents data races at compile time."],
+   ["What does the ? operator do on a Result?", "Returns early with the error", "Ignores the error", "Panics on the error", "It passes the error to the caller, converting it if needed."],
+   ["Which parameter type accepts both a String and a literal without copying?", "&str", "String", "Vec<char>", "&String converts to &str by itself."]
+  ],
+  "difficult": [
+   ["Several threads must change one shared counter. Which type fits?", "Arc<Mutex<i32>>", "Rc<RefCell<i32>>", "Box<i32>", "Rc and RefCell are not safe across threads."],
+   ["What does the lifetime 'a in fn f<'a>(x: &'a str) -> &'a str say?", "The result lives no longer than x", "x lives until the program ends", "The result is a copy of x", "It describes a relation and does not change how long data lives."],
+   ["RefCell is borrowed mutably twice at once. What happens?", "It panics at run time", "It does not compile", "The second borrow waits", "RefCell moves the borrow check to run time."]
+  ]
+ },
+ "kotlin": {
+  "easy": [
+   ["Which keyword declares a read-only variable?", "val", "var", "let", "var can be reassigned."],
+   ["Which type can hold null?", "String?", "String", "Any", "Types are non-null unless marked with ?."],
+   ["Which expression replaces a switch?", "when", "case", "select", "It can also return a value."]
+  ],
+  "medium": [
+   ["user?.address?.city ?: \"Unknown\" gives what if address is null?", "\"Unknown\"", "null", "An exception", "The safe call gives null, and the Elvis operator supplies the default."],
+   ["You need equals, hashCode and copy for a simple model. What do you use?", "A data class", "An object declaration", "An open class", "The compiler generates them from the constructor properties."],
+   ["Which dispatcher suits a blocking disk or network call in a coroutine?", "Dispatchers.IO", "Dispatchers.Main", "Dispatchers.Unconfined", "It keeps blocking work away from the main thread."],
+   ["What does lateinit var help with?", "A non-null property set after construction", "A value that never changes", "A nullable number", "Reading it before it is set throws an exception."]
+  ],
+  "difficult": [
+   ["What is the main difference between launch and async?", "async returns a result you can await", "launch blocks the thread", "async runs only on the main thread", "launch returns a Job for work with no result."],
+   ["One child coroutine fails and its siblings are cancelled. What prevents that?", "supervisorScope", "runBlocking", "withContext", "In a supervisor scope, children fail independently."],
+   ["Code catches Exception around a suspend call, and cancellation stops working. Why?", "It also swallows CancellationException", "Suspend calls cannot throw", "catch blocks the thread", "Rethrow CancellationException."]
+  ]
+ },
+ "swift": {
+  "easy": [
+   ["Which keyword declares a constant?", "let", "var", "static", "var declares a value that can change."],
+   ["What does the ? in String? mean?", "The value may be nil", "The value is private", "The value is a question", "It must be unwrapped before use."],
+   ["Which keyword defines a function?", "func", "def", "fn", "For example, func greet() { }."]
+  ],
+  "medium": [
+   ["Which is the safest way to use an optional value?", "if let or guard let", "Force unwrap with !", "Compare it with zero", "Force unwrapping nil crashes the app."],
+   ["A stored closure uses self and the object is never released. What fixes it?", "Capture self weakly", "Make the object a global", "Call the closure twice", "The object and the closure hold each other. [weak self] breaks the cycle."],
+   ["You copy a struct and change the copy. What happens to the original?", "It stays the same", "It changes too", "It becomes nil", "Structs are value types."],
+   ["What does name ?? \"Guest\" do?", "Uses \"Guest\" when name is nil", "Joins the two strings", "Compares the two strings", "This is the nil-coalescing operator."]
+  ],
+  "difficult": [
+   ["When is unowned riskier than weak?", "When the object may be freed first", "When the object is a struct", "When the closure runs only once", "Using an unowned reference after it is freed crashes."],
+   ["What does an actor protect?", "Its state from access by several tasks at once", "Its methods from being overridden", "Its memory from being freed", "Outside code must await to reach it."],
+   ["Large arrays are value types, yet copying is cheap. Why?", "Storage is shared until one copy changes", "Arrays are really classes", "Only the first item is copied", "This is copy-on-write."]
+  ]
+ },
+ "scala": {
+  "easy": [
+   ["Which keyword declares a value that cannot be reassigned?", "val", "var", "def", "def declares a method."],
+   ["What does a case class give you for free?", "equals, toString and copy", "A database table", "A main method", "They also work in pattern matching."],
+   ["Which method keeps the items that match a condition?", "filter", "map", "fold", "For example, xs.filter(_ > 0)."]
+  ],
+  "medium": [
+   ["Which type best shows that a lookup may find nothing?", "Option", "null", "Any", "Option makes the empty case visible in the type."],
+   ["You match on a sealed trait and forget one case. What does the compiler do?", "Warns that the match may not be exhaustive", "Adds a default case for you", "Picks the closest case at run time", "sealed lets the compiler know every subtype."],
+   ["What does list.flatMap(f) do when f returns a list?", "Maps, then joins the lists into one", "Keeps only the empty lists", "Sorts the lists by length", "It is map followed by flatten."],
+   ["What is Either usually used for?", "A result that is a value or an error", "A list of two items", "A random choice", "By convention, Right holds the success."]
+  ],
+  "difficult": [
+   ["A Future is created in a val outside a for expression. What changes?", "It starts at once, so futures can overlap", "It never runs", "It blocks the main thread", "Futures created inside the for run one after another."],
+   ["What does +A in List[+A] mean?", "List[Dog] is a List[Animal]", "The list can only grow", "A must be a number", "This is covariance."],
+   ["Why mark a recursive method @tailrec?", "Compilation fails if it would use the stack", "It runs in parallel", "It caches the results", "The compiler turns a true tail call into a loop."]
+  ]
+ },
+ "rlang": {
+  "easy": [
+   ["Which operator usually assigns a value?", "<-", "-> only", "==", "For example, x <- 5."],
+   ["Which function makes a vector?", "c()", "v()", "list.files()", "For example, c(1, 2, 3)."],
+   ["What is the index of the first item in a vector?", "1", "0", "-1", "R counts from 1."]
+  ],
+  "medium": [
+   ["mean(x) returns NA. What is the usual reason?", "x contains missing values", "x is a numeric vector", "x has too many values", "Use na.rm = TRUE, after checking why values are missing."],
+   ["Which dplyr verbs give the average salary by department?", "group_by and summarise", "select and arrange", "filter and rename", "group_by sets the groups and summarise reduces each to one row."],
+   ["In ggplot2, how do you colour points by species?", "Map colour to species inside aes()", "Set colour = 'species' outside aes()", "Rename the data to species", "aes() links a visual property to a column."],
+   ["What does the pipe |> do?", "Passes the left result to the next function", "Adds two columns", "Prints the result", "It makes steps read from left to right."]
+  ],
+  "difficult": [
+   ["as.numeric(f) on a factor of \"10\", \"20\" gives 1, 2. What is right?", "as.numeric(as.character(f))", "as.integer(f)", "sum(f)", "Factors store level codes. Convert to text first."],
+   ["Why is growing a vector inside a loop slow?", "It may be copied at each step", "Loops are not allowed in R", "Vectors have a limit of 100", "Create it at full length, or use vapply."],
+   ["left_join gives more rows than the left table. Why?", "A key matches several rows on the right", "The join dropped missing keys", "The columns were sorted", "Check that the right-hand key is unique."]
+  ]
+ },
+ "shell": {
+  "easy": [
+   ["Which command lists the files in a folder?", "ls", "cd", "pwd", "pwd shows the current folder."],
+   ["Which command finds text in files?", "grep", "cat", "mv", "Add -r to search in subfolders."],
+   ["What does the pipe sign do between two commands?", "Sends the output of one to the next", "Runs them on two computers", "Saves output to a file", "For example, ls piped to wc -l counts files."]
+  ],
+  "medium": [
+   ["A script goes on after a failed command and deletes the wrong files. What helps?", "set -e and checking for errors", "Running it in the background", "Adding more echo lines", "set -e stops at most failures. set -u also catches unset variables."],
+   ["A file name with spaces breaks rm $file. What do you write?", "rm \"$file\"", "rm '$file'", "rm {$file}", "Double quotes keep the value as one argument. Single quotes stop expansion."],
+   ["How do you send both output and errors to one log file?", "command > log 2>&1", "command 2> log > /dev/null", "command < log 2>&1", "2>&1 sends errors to wherever output already goes."],
+   ["What does $? hold?", "The exit status of the last command", "The process id of the shell", "The number of arguments", "0 means success."]
+  ],
+  "difficult": [
+   ["With set -e, false piped into cat does not stop the script. What helps?", "set -o pipefail", "set +e", "set -x", "Otherwise a pipe reports only its last command's status."],
+   ["A variable set in a while loop at the end of a pipe is empty afterwards. Why in bash?", "The loop ran in a subshell", "while clears variables", "The variable was too long", "Use while ... done < <(command)."],
+   ["How do you remove a temp folder even if the script fails?", "trap a cleanup function on EXIT", "rm on the last line", "sleep, then rm", "The trap runs however the script ends."]
+  ]
+ },
+ "dsa": {
+  "easy": [
+   ["Which structure works last in, first out?", "Stack", "Queue", "Tree", "A queue is first in, first out."],
+   ["What must be true for binary search?", "The data is sorted", "The data is short", "The data has no numbers", "Each step halves the range."],
+   ["What is the cost of reading an array item by index?", "O(1)", "O(n)", "O(log n)", "The address is worked out directly."]
+  ],
+  "medium": [
+   ["You check whether items exist in a large list thousands of times. What helps most?", "Put them in a hash set", "Sort the list before every check", "Use a linked list", "Hash lookups take constant time on average."],
+   ["You need the shortest path in an unweighted graph. What do you use?", "Breadth-first search", "Depth-first search", "Binary search", "BFS reaches nodes in order of distance."],
+   ["You repeatedly need the smallest item while adding new ones. What fits?", "A min-heap", "A stack", "An unsorted array", "A heap gives insert and remove-min in logarithmic time."],
+   ["Which sort guarantees O(n log n) in the worst case?", "Merge sort", "Quicksort with a fixed pivot", "Bubble sort", "Poor pivots can take quicksort to O(n squared)."]
+  ],
+  "difficult": [
+   ["Why can Dijkstra's algorithm fail with negative edges?", "It never revisits settled nodes", "It only works on trees", "It needs equal weights", "Use Bellman-Ford for negative weights."],
+   ["Naive recursion for Fibonacci is very slow. What makes it linear?", "Storing the results of sub-problems", "Using larger integers", "Starting from 1, not 0", "This is dynamic programming."],
+   ["A dynamic array doubles when full. What is the average cost of an append?", "O(1) amortised", "O(n) amortised", "O(log n) amortised", "Rare large copies are spread over many cheap appends."]
+  ]
+ },
+ "oop": {
+  "easy": [
+   ["What is an object?", "An instance of a class", "A folder of classes", "A type of loop", "The class describes it, and the object holds the data."],
+   ["What does encapsulation mean?", "Hiding internal data behind methods", "Copying a class", "Running methods in parallel", "Callers rely on behaviour, not on details."],
+   ["What is inheritance?", "A class taking on features of another", "Two objects sharing memory", "A method calling itself", "It models an 'is a' relation."]
+  ],
+  "medium": [
+   ["Adding a payment type means editing a long switch in many places. What helps?", "A payment interface with one class per type", "A longer switch in a single file", "A global flag for each type", "Polymorphism lets you add types without changing the callers."],
+   ["Square extends Rectangle, and setting its width breaks code that expects a rectangle. Which principle is broken?", "Liskov substitution", "Single responsibility", "Interface segregation", "A subtype must work wherever its base type does."],
+   ["Why is composition often preferred to inheritance?", "Behaviour can be combined with less coupling", "Inheritance is always slower to run", "Composition needs no interfaces", "Deep hierarchies tie classes to their parents' details."],
+   ["One class reads files, does the maths and sends email. Which principle is broken?", "Single responsibility", "Liskov substitution", "Open-closed", "It has several reasons to change."]
+  ],
+  "difficult": [
+   ["A service creates its own database client, so tests hit the database. What helps?", "Pass the client in as an interface", "Make the client static", "Test only in production", "This is dependency inversion, done by injection."],
+   ["You need logging and caching around a class without changing it. Which pattern?", "Decorator", "Singleton", "Factory method", "Each wrapper has the same interface and adds one thing."],
+   ["order.customer.address.city.name appears everywhere. What is the smell?", "Too much knowledge of other objects", "Too few classes", "Poor naming", "This breaks the Law of Demeter. Ask the order for what you need."]
+  ]
+ },
+ "nextjs": {
+  "easy": [
+   ["In the App Router, which file makes a route's page?", "page.tsx", "route.css", "main.tsx", "app/about/page.tsx serves /about."],
+   ["Which component links pages without a full reload?", "Link", "a with target", "Script", "Link also loads pages in advance."],
+   ["Which component optimises images?", "Image from next/image", "picture", "canvas", "It resizes images and reserves their space."]
+  ],
+  "medium": [
+   ["A component in the App Router needs onClick and useState. What must you add?", "'use client' at the top of the file", "'use server' at the top of the file", "getServerSideProps in the file", "App Router components are server components by default."],
+   ["A blog changes about once a day and needs fast loads. What fits best?", "Static pages that are revalidated", "Rendering on every request", "Fetching it all in the browser", "Pages come from cache and refresh in the background."],
+   ["An environment variable is named NEXT_PUBLIC_KEY. Who can read it?", "Anyone, as it is in the browser bundle", "Only the server", "Only the build machine", "Never give a secret that prefix."],
+   ["Where does a header shared by several pages go?", "layout.tsx", "page.tsx in each folder", "next.config.js", "A layout stays in place when the page changes."]
+  ],
+  "difficult": [
+   ["A page shows 'hydration failed'. What is a common cause?", "Server and browser render different output", "The image is too large", "The route has no layout", "Dates, random values and window checks often cause it."],
+   ["Data changes in a Server Action, but the page shows the old list. What do you call?", "revalidatePath or revalidateTag", "useMemo", "next build", "It marks the cached data as out of date."],
+   ["A client component must show a server component inside it. How?", "Pass it in as children", "Import it in the client file", "Add 'use server' to it", "An imported component joins the client bundle. children stay on the server."]
+  ]
+ },
+ "svelte": {
+  "easy": [
+   ["What is the file ending of a component?", ".svelte", ".jsx", ".vue", "It holds script, markup and style together."],
+   ["In Svelte 5, which rune declares reactive state?", "$state", "$props", "$inspect", "let count = $state(0)."],
+   ["How do you show a value in markup?", "{name}", "{{name}}", "${name}", "Any JavaScript expression works inside the braces."]
+  ],
+  "medium": [
+   ["In Svelte 5, which rune holds a value worked out from other state?", "$derived", "$effect", "$props", "$derived recalculates when its dependencies change."],
+   ["What does Svelte do with components at build time?", "Compiles them to JavaScript that updates the DOM", "Ships a virtual DOM for each of them", "Turns them into web workers", "This is why it needs little code at run time."],
+   ["In SvelteKit, where should code that uses a database password go?", "In a +page.server.js load function", "In the +page.svelte markup", "In a file in the static folder", "Server files are never sent to the browser."],
+   ["Styles in a component do not affect other components. Why?", "They are scoped by default", "They are deleted at build", "They run in a web worker", "Use :global for a style that should apply everywhere."]
+  ],
+  "difficult": [
+   ["You use $effect to set one state from another. What is better?", "$derived", "A second $effect", "A timer", "Effects are for side effects. Derived values stay in step by themselves."],
+   ["In SvelteKit, what happens to a form with a server action if JavaScript is off?", "It still works", "It shows an error", "It sends nothing", "It is a normal form post. use:enhance adds the smooth version."],
+   ["Why must a keyed each block have a key when items move?", "So state stays with the right item", "So the list is sorted", "So the items are encrypted", "Without a key, Svelte updates items by position."]
+  ]
+ },
+ "state": {
+  "easy": [
+   ["What is state in a user interface?", "Data that can change and affects the screen", "The page's address only", "The colour scheme file", "When it changes, the view updates."],
+   ["In Redux, what describes what happened?", "An action", "A selector", "A store", "A reducer then works out the new state."],
+   ["Two sibling components need the same value. What is the simplest step?", "Move it to their shared parent", "Copy it into both", "Save it in a cookie", "This is lifting state up."]
+  ],
+  "medium": [
+   ["Only one form uses a value. Where should it live?", "In that component's local state", "In the global store", "In the page address", "Global state is for data shared widely. Keep the rest close by."],
+   ["Why must a Redux reducer be a pure function?", "So the same action always gives the same result", "So it can call an API directly", "So it can change state in place", "Purity makes updates predictable and easy to replay."],
+   ["The whole page re-renders when any store value changes. What helps?", "Select only the values each part needs", "Copy the store into each component", "Combine all values into one object", "Narrow selectors limit which components update."],
+   ["Data from the server is kept in a global store and goes stale. What fits better?", "A server-state library such as TanStack Query", "A larger store", "More reducers", "It handles caching, refetching and loading for you."]
+  ],
+  "difficult": [
+   ["A list and a detail view hold copies of one item, and they disagree. What helps?", "Store items once by id and refer to them", "Update both by hand", "Reload every second", "Normalised state has one source of truth."],
+   ["A like button updates before the server replies. What must you also handle?", "Undoing it if the request fails", "Hiding the button for good", "Sending it twice", "This is an optimistic update."],
+   ["A React context holds many values, and every consumer re-renders. What helps?", "Split it into smaller contexts", "Nest the same context twice", "Rename the values", "All consumers update when the context value changes."]
+  ]
+ },
+ "buildtools": {
+  "easy": [
+   ["What does a bundler do?", "Combines modules into files for the browser", "Writes the tests", "Hosts the site", "Vite and webpack are examples."],
+   ["What is minification?", "Removing characters that are not needed", "Lowering image quality", "Deleting old code by hand", "Smaller files load faster."],
+   ["What does Babel mainly do?", "Turns newer JavaScript into older syntax", "Formats CSS", "Runs a database", "This supports older browsers."]
+  ],
+  "medium": [
+   ["The first load ships code for pages nobody has opened. What helps?", "Code splitting with dynamic import", "A larger single bundle", "Turning off minification", "Each page's code then loads when it is needed."],
+   ["You import one function, but the entire library lands in the bundle. What is a common reason?", "The library is not in ES module format", "The function name is too long", "Source maps are turned on", "Tree shaking relies on static imports and exports."],
+   ["Why do production file names contain a hash, such as app.3f9a.js?", "So they can be cached and still update", "So nobody can read the code", "So the browser loads them in order", "The name changes with the content, which allows long caching."],
+   ["What is a source map for?", "Linking built code back to the source", "Listing the site's pages", "Showing where users live", "It makes errors in production readable."]
+  ],
+  "difficult": [
+   ["Why does the Vite dev server start fast on large projects?", "It serves modules on demand", "It skips all files over 1 KB", "It builds everything twice", "Only the modules the page asks for are transformed."],
+   ["Setting \"sideEffects\": false in package.json tells the bundler what?", "Unused modules can be dropped", "The package has no bugs", "The package runs only on servers", "List CSS files as exceptions, or they may be removed."],
+   ["React hooks fail with 'invalid hook call' after adding a linked package. Why?", "Two copies of React are loaded", "The bundle is too small", "Hooks need a source map", "Make React a peer dependency, or dedupe it."]
+  ]
+ },
+ "a11y": {
+  "easy": [
+   ["What do people who cannot use a mouse often use?", "The keyboard", "A second screen", "A printer", "Everything must work without a mouse."],
+   ["How do you link text to a form field?", "A label tied to its id", "A placeholder only", "Bold text above it", "A placeholder disappears when you type."],
+   ["Why use headings in order?", "Screen reader users move by headings", "They load faster", "They look larger", "They act as an outline of the page."]
+  ],
+  "medium": [
+   ["An icon-only button has no visible text. What does it need?", "An accessible name, such as aria-label", "A tabindex of -1", "A larger click area only", "Without a name, a screen reader just says 'button'."],
+   ["A dialog opens. Where should keyboard focus go?", "Into the dialog, and back when it closes", "It should stay behind the dialog", "To the browser address bar", "Otherwise keyboard users are lost behind the dialog."],
+   ["What contrast does WCAG AA ask for in normal body text?", "At least 4.5 to 1", "At least 2 to 1", "At least 10 to 1", "Large text needs at least 3 to 1."],
+   ["A status message appears after saving. How do screen readers learn of it?", "A live region, such as role=\"status\"", "A brighter colour", "A larger font", "It is read without moving the focus."]
+  ],
+  "difficult": [
+   ["Which is the better choice for a custom dropdown?", "A native select, if it can do the job", "A div with role=\"button\"", "An image of a list", "The first rule of ARIA is to prefer native HTML."],
+   ["A visible button says 'Send', but its aria-label is 'Submit form'. What is the issue?", "Voice users who say 'Send' may not reach it", "It is read twice", "It cannot be focused", "The accessible name should contain the visible text."],
+   ["Can an automated checker prove a page is accessible?", "No, it finds only some of the problems", "Yes, if the score is 100", "Yes, if it runs twice", "Test with a keyboard, a screen reader and people too."]
+  ]
+ },
+ "laravel": {
+  "easy": [
+   ["What is Laravel's database layer called?", "Eloquent", "Blade", "Artisan", "Each model maps to a table."],
+   ["What is Blade?", "The template engine", "The queue worker", "The test runner", "It escapes output written in {{ }}."],
+   ["Which tool runs Laravel commands?", "php artisan", "npm run", "composer edit", "For example, php artisan migrate."]
+  ],
+  "medium": [
+   ["A page lists posts with their authors and runs hundreds of queries. What fixes it?", "Post::with('author')->get()", "Post::all()->sort()", "Post::find('author')", "Eager loading fetches the authors in one more query."],
+   ["Sending a welcome email slows down sign-up. What do you do?", "Send it through a queue", "Send it before validation", "Raise the PHP time limit", "A queued job runs outside the request."],
+   ["Where is the cleanest place for complex form validation?", "In a form request class", "In the Blade template", "In the routes file", "It keeps rules and authorisation out of the controller."],
+   ["Mass assignment lets a user set is_admin. What prevents it?", "A $fillable list on the model", "A longer password", "A hidden form field", "Only the listed fields can be filled from input."]
+  ],
+  "difficult": [
+   ["env() returns null in production after config:cache. Why?", "env() should only be read in config files", "The server has no variables", "env() works only in Blade", "Once config is cached, .env is no longer loaded."],
+   ["You change job code, but the queue still runs the old version. Why?", "Workers keep the old code in memory", "Jobs are stored as files", "The job has no name", "Run queue:restart on each deploy."],
+   ["A user must edit only their own posts. Where does the rule belong?", "In a policy", "In the view", "In a migration", "Policies hold authorisation for one model."]
+  ]
+ },
+ "rails": {
+  "easy": [
+   ["What does MVC stand for?", "Model, view, controller", "Main, version, code", "Module, value, class", "It splits data, display and request handling."],
+   ["Which command applies database changes?", "rails db:migrate", "rails server", "rails console", "It runs the pending migrations."],
+   ["What does has_many describe?", "One record linked to many others", "A list of columns", "A required field", "For example, an author has many posts."]
+  ],
+  "medium": [
+   ["Post.all.each { |p| p.author.name } is slow. What helps?", "Post.includes(:author)", "Post.order(:author)", "Post.limit(:author)", "includes loads the authors up front and avoids N+1 queries."],
+   ["What do strong parameters protect against?", "Setting attributes the form should not allow", "Slow database queries", "Weak user passwords", "Only permitted attributes can be mass assigned."],
+   ["Two requests create the same email at once and validation passes twice. What stops it?", "A unique index in the database", "A second model validation", "A longer session timeout", "Only the database can guarantee uniqueness under load."],
+   ["Which is quicker for many records: destroy_all or delete_all, and why?", "delete_all, as it skips callbacks", "destroy_all, as it skips callbacks", "Neither, they are the same", "Use destroy_all when callbacks must run."]
+  ],
+  "difficult": [
+   ["A job is enqueued in after_save and sometimes cannot find the record. What helps?", "Use after_commit", "Use before_save", "Add a second job", "The job may run before the transaction commits."],
+   ["You add an index to a huge live PostgreSQL table. How do you avoid blocking writes?", "Build it concurrently, outside a transaction", "Add it at noon", "Add it in the model file", "Use algorithm: :concurrently with disable_ddl_transaction!."],
+   ["Comment.count in a list view runs a query per post. What removes it?", "A counter cache column", "A default scope", "A longer view", "The total is stored on the post and kept up to date."]
+  ]
+ },
+ "wordpress": {
+  "easy": [
+   ["What is the difference between a post and a page?", "Posts are dated entries, pages are fixed", "Pages cannot have images", "Posts are private", "Use pages for content such as About or Contact."],
+   ["What does a plugin do?", "Adds features", "Registers a domain", "Replaces the database", "A theme controls the look."],
+   ["Which role can manage everything on a single site?", "Administrator", "Editor", "Subscriber", "Give each person the lowest role they need."]
+  ],
+  "medium": [
+   ["You need to change a theme's template and still get updates. What do you use?", "A child theme", "Direct edits to the theme files", "A copy of WordPress core", "Updates overwrite direct edits to the parent theme."],
+   ["Which hook type lets you change a value and return it?", "A filter", "An action", "A shortcode", "Actions run code at a point. Filters return a changed value."],
+   ["A site was hacked through a plugin. What most reduces the risk of it happening again?", "Fewer plugins, kept up to date", "A new colour scheme", "More administrator accounts", "Outdated plugins are a leading way in."],
+   ["You add a Books section with its own fields and archive. What fits best?", "A custom post type", "One long page", "A new theme", "It gets its own menu, archive and templates."]
+  ],
+  "difficult": [
+   ["A custom query uses user input. What makes it safe?", "$wpdb->prepare", "esc_html", "wp_enqueue_script", "esc_html is for output, not for queries."],
+   ["A plugin's admin form changes settings. What must it check?", "A nonce and the user's capability", "The theme version", "The browser language", "A nonce shows intent, and the capability shows permission."],
+   ["How should a plugin load its JavaScript file?", "wp_enqueue_script on the right hook", "A script tag echoed in the header", "Pasting it into core files", "It handles dependencies and avoids loading a file twice."]
+  ]
+ },
+ "messaging": {
+  "easy": [
+   ["What does a message queue do?", "Holds messages until a consumer is ready", "Edits messages", "Shows messages to users", "Sender and receiver need not run at the same time."],
+   ["Who sends messages to a queue?", "A producer", "A consumer", "A broker", "The broker stores them, and consumers read them."],
+   ["In publish-subscribe, who gets a message?", "Every subscriber", "Only the first subscriber", "Only the sender", "In a work queue, one worker gets each message."]
+  ],
+  "medium": [
+   ["A queue delivers each message at least once. What must the consumer handle?", "Receiving the same message twice", "Messages that never arrive", "Messages longer than the queue", "Make processing idempotent."],
+   ["One malformed message fails again and again and blocks the others. What helps?", "A dead-letter queue", "A faster consumer", "A shorter message name", "It sets failing messages aside for later inspection."],
+   ["Orders for one customer must be handled in sequence in Kafka. How?", "Use the customer id as the message key", "Use one topic per message", "Add more consumers to the group", "The same key goes to the same partition, which keeps its order."],
+   ["A consumer group has 10 consumers and the Kafka topic has 4 partitions. What happens?", "6 consumers sit idle", "All 10 share the load", "The topic gets 6 more partitions", "One partition is read by one consumer in the group."]
+  ],
+  "difficult": [
+   ["You save an order and publish an event, but a crash between them loses the event. What helps?", "The outbox pattern", "A faster broker", "A shorter event", "Save the event in the same transaction, then publish it from there."],
+   ["A consumer commits its offset before processing, then crashes. What is the result?", "The message is lost", "The message is handled twice", "The message goes back to the producer", "Commit after processing for at-least-once delivery."],
+   ["Consumer lag keeps growing. What does it tell you?", "Messages arrive faster than they are handled", "The broker is out of date", "The messages are too old to read", "Add partitions and consumers, or speed up processing."]
+  ]
+ },
+ "systemdesign": {
+  "easy": [
+   ["What does a load balancer do?", "Spreads requests across servers", "Stores backups", "Compiles code", "It also stops sending traffic to failed servers."],
+   ["What is a cache?", "A fast store for data used often", "A list of users", "A backup copy", "It saves repeating slow work."],
+   ["What is a single point of failure?", "A part whose failure stops everything", "The first bug found", "A server with one user", "Remove it with a spare."]
+  ],
+  "medium": [
+   ["Reads are 100 times more common than writes and the database is overloaded. What first?", "Add a cache or read replicas", "Split into 50 microservices", "Move writes to a file", "Both take read load away from the main database."],
+   ["A slow downstream service makes your whole service hang. What helps?", "Timeouts and a circuit breaker", "Unlimited retries", "More log messages", "Failing fast keeps the problem from spreading."],
+   ["You want to scale web servers sideways. What must they avoid?", "Keeping session data in local memory", "Sharing the same database", "Running behind a load balancer", "Any server must be able to take any request."],
+   ["Images load slowly for users far from your servers. What helps?", "A content delivery network", "A larger database", "More microservices", "It serves copies from locations near the user."]
+  ],
+  "difficult": [
+   ["A popular cache key expires, and thousands of requests hit the database. What helps?", "Let one request rebuild it while others wait", "Shorten the expiry", "Remove the cache", "This is a cache stampede. Adding random expiry helps too."],
+   ["You add a server to a cache using hash(key) % n. What happens?", "Most keys move to other servers", "Only the new keys move", "Nothing changes", "Consistent hashing moves only a small share."],
+   ["An order spans three services with their own databases. How do you handle failure midway?", "A saga with undo steps", "One SQL transaction for all", "Ignore the failure", "Each step has an action that compensates for it."]
+  ]
+ },
+ "auth": {
+  "easy": [
+   ["What does single sign-on give users?", "One login for several apps", "One password for each app", "No login at all", "It also gives one place to remove access."],
+   ["Which of these is a second factor after a password?", "A code from an authenticator app", "A second password", "Your username", "It should be something you have or are."],
+   ["What does logging out do on the server in a session-based app?", "Ends the session", "Deletes the user", "Changes the password", "Removing only the cookie would leave the session valid."]
+  ],
+  "medium": [
+   ["What is the difference between authentication and authorisation?", "Who you are, and what you may do", "What you may do, and who you are", "They are two words for one thing", "First identify the user, then check the permission."],
+   ["A single-page app signs in with OAuth 2.0. Which flow is recommended?", "Authorisation code with PKCE", "Implicit flow", "Password grant", "The other two are discouraged by current security guidance."],
+   ["What must a server do with a JWT before trusting it?", "Verify the signature and the expiry", "Decode it and read the user id", "Check that it has three parts", "Anyone can write a token. Only the signature proves its origin."],
+   ["What does OpenID Connect add to OAuth 2.0?", "An ID token that says who signed in", "Password storage", "Faster networks", "OAuth alone is about access, not identity."]
+  ],
+  "difficult": [
+   ["A stolen JWT works until it expires. How do you limit the harm?", "Short expiry with refresh tokens", "A longer signing key", "Storing more claims in it", "Refresh tokens can be revoked on the server."],
+   ["Why should a session id change after login?", "To stop session fixation", "To save memory", "To log the user out", "An attacker may have planted the old id."],
+   ["In OAuth, what does the state parameter protect against?", "Forged responses to the redirect", "Weak passwords", "Expired tokens", "The client checks it matches the value it sent."]
+  ]
+ },
+ "android": {
+  "easy": [
+   ["Which language does Google recommend for new Android apps?", "Kotlin", "Swift", "PHP", "Java still works too."],
+   ["Which file declares permissions and activities?", "AndroidManifest.xml", "build.gradle", "strings.xml", "The system reads it to learn about the app."],
+   ["Where should text shown to users be kept?", "strings.xml", "In the Kotlin code", "In the manifest", "This makes translation possible."]
+  ],
+  "medium": [
+   ["Screen data is lost when the phone rotates. Where should it be kept?", "In a ViewModel", "In a local variable", "In the layout file", "A ViewModel survives configuration changes."],
+   ["A sync must run even if the app is closed. What do you use?", "WorkManager", "A thread in the Activity", "A Toast", "It runs deferrable work reliably, even across restarts."],
+   ["The app shows 'not responding'. What is the usual cause?", "Long work on the main thread", "Too many string resources", "An old icon size", "Move network, disk and heavy work off the main thread."],
+   ["In Compose, a value resets on every recomposition. What is missing?", "remember", "Modifier", "Scaffold", "Use rememberSaveable to survive rotation as well."]
+  ],
+  "difficult": [
+   ["A singleton holds an Activity context. What is the risk?", "The Activity leaks", "The app loses permissions", "The theme changes", "Use the application context for long-lived objects."],
+   ["The system kills the app in the background. What does a ViewModel keep?", "Nothing, unless SavedStateHandle is used", "Everything", "Only the text fields", "A ViewModel survives rotation, not process death."],
+   ["How do you collect a Flow in a view without work in the background?", "repeatOnLifecycle(STARTED)", "GlobalScope.launch", "A while loop", "It stops collecting when the view is not visible."]
+  ]
+ },
+ "ios": {
+  "easy": [
+   ["Which tool is used to build iOS apps?", "Xcode", "Android Studio", "Photoshop", "It includes the simulator."],
+   ["What is SwiftUI?", "A framework for building interfaces", "A database", "A payment service", "UIKit is the older framework."],
+   ["What must an app do before using the camera?", "Ask the user for permission", "Restart the phone", "Sign in to iCloud", "A usage text in Info.plist is also required."]
+  ],
+  "medium": [
+   ["A label does not update, or crashes, after a network call. What is the likely reason?", "The UI was changed off the main thread", "The label is too small", "The network was too fast", "UIKit must be used from the main thread."],
+   ["Where should a login token be stored?", "In the Keychain", "In UserDefaults", "In Info.plist", "The Keychain is encrypted and made for secrets."],
+   ["Table rows show the wrong image while scrolling fast. Why?", "Cells are reused before the image load ends", "The images are in PNG format", "The table has too few sections", "Cancel the load or check the row before setting the image."],
+   ["Which SwiftUI wrapper is for simple state owned by one view?", "@State", "@Binding", "@Environment", "@Binding gives a child access to state owned elsewhere."]
+  ],
+  "difficult": [
+   ["A delegate property is strong, and screens are never freed. What fixes it?", "Declare the delegate weak", "Set the delegate twice", "Make the delegate a struct", "Otherwise the two objects keep each other alive."],
+   ["What is the difference between frame and bounds?", "frame is in the parent's coordinates", "bounds is in the parent's coordinates", "They are always equal", "bounds uses the view's own coordinates."],
+   ["A SwiftUI view creates its model with @ObservedObject, and it resets. What is right?", "@StateObject", "@Published", "@State with a let", "The view then owns the object across updates."]
+  ]
+ },
+ "flutter": {
+  "easy": [
+   ["Which language does Flutter use?", "Dart", "Kotlin", "JavaScript", "One code base runs on several platforms."],
+   ["What is almost everything on a Flutter screen?", "A widget", "A fragment", "A div", "Widgets are nested to form the interface."],
+   ["What does hot reload do?", "Shows code changes without losing state", "Restarts the phone", "Publishes the app", "A few changes need a full restart."]
+  ],
+  "medium": [
+   ["When do you need a StatefulWidget?", "When the widget holds data that changes", "When the widget has children", "When the widget uses a theme", "A StatelessWidget only depends on its inputs."],
+   ["A list of 10,000 items is slow to open. What do you use?", "ListView.builder", "A Column in a scroll view", "A Row with Expanded", "It builds only the items near the screen."],
+   ["What must you do with a TextEditingController when its widget goes away?", "Call dispose on it", "Set its text to empty", "Nothing at all", "Undisposed controllers leak memory."],
+   ["Which widget builds its content from a Future?", "FutureBuilder", "GestureDetector", "SizedBox", "It rebuilds when the result arrives."]
+  ],
+  "difficult": [
+   ["A FutureBuilder calls the API on every rebuild. What is wrong?", "The Future is created in build", "The Future returns a list", "The widget has a key", "Create it once, for example in initState."],
+   ["You use context after an await and get an error. What do you check?", "context.mounted", "context.size", "context.widget", "The widget may have been removed while you waited."],
+   ["A Column inside a Row overflows with yellow stripes. What often helps?", "Wrap it in Expanded or Flexible", "Add a Stack", "Use a const constructor", "It then takes only the space that is left."]
+  ]
+ },
+ "reactnative": {
+  "easy": [
+   ["Which component shows text?", "Text", "p", "span", "Text outside a Text component causes an error."],
+   ["How do you write styles?", "As JavaScript objects", "In .css files only", "In XML", "StyleSheet.create groups them."],
+   ["Which component suits a custom button?", "Pressable", "View only", "Image", "It reacts to touch and pressed states."]
+  ],
+  "medium": [
+   ["A long list scrolls badly inside a ScrollView. What is better?", "FlatList", "A nested ScrollView", "A View with overflow", "FlatList renders only the items near the screen."],
+   ["You need a different component on iOS and Android. What is a built-in way?", "Files named .ios.js and .android.js", "Two separate repositories", "A CSS media query", "The bundler picks the right file for each platform."],
+   ["What does <View> become on a phone?", "A native platform view", "An HTML div in a browser", "An image of the layout", "React Native renders native components, not a web page."],
+   ["What is the default flexDirection?", "column", "row", "grid", "On the web it is row."]
+  ],
+  "difficult": [
+   ["An animation stutters while JavaScript is busy. What helps?", "Run it on the native or UI thread", "Add more state updates", "Use setTimeout", "For example, useNativeDriver or Reanimated."],
+   ["You add a library with native code and get 'native module not found'. What is needed?", "Rebuild the native app", "Refresh the JavaScript", "Clear the phone's photos", "A JavaScript reload does not add native code."],
+   ["Which change can an over-the-air update deliver?", "A JavaScript fix", "A new native module", "A new app permission", "Native changes need a new build in the store."]
+  ]
+ },
+ "statistics": {
+  "easy": [
+   ["What is the mean of 2, 4 and 9?", "5", "4", "9", "15 divided by 3. The median is 4."],
+   ["What does standard deviation measure?", "How spread out the values are", "The largest value", "The number of values", "A small value means they lie close to the mean."],
+   ["A fair coin shows heads five times. What is the chance of heads next?", "50%", "Less than 50%", "More than 50%", "Each toss is independent."]
+  ],
+  "medium": [
+   ["A test gives p = 0.03. What does that mean?", "Data this extreme is unlikely if there is no effect", "There is a 97% chance the effect is real", "The effect is large enough to matter", "A p-value says nothing about the size of the effect or the chance it is real."],
+   ["You stop an A/B test as soon as it looks significant. What is the problem?", "It raises the chance of a false positive", "It makes the sample too large", "It hides the control group", "Repeated peeking gives chance more opportunities. Fix the sample size first."],
+   ["Salaries are heavily skewed by a few high earners. Which average is fairer?", "Median", "Mean", "Maximum", "The median is not pulled by extreme values."],
+   ["What happens to a confidence interval when the sample grows?", "It gets narrower", "It gets wider", "It stays the same", "More data means less uncertainty."]
+  ],
+  "difficult": [
+   ["A disease affects 1 in 1,000. A test finds all cases and has 5% false positives. You test positive. What is the chance you are ill?", "About 2%", "About 95%", "About 50%", "Of 1,000 people, about 50 healthy ones and 1 ill one test positive."],
+   ["To halve the width of a confidence interval, how much more data do you need?", "Four times as much", "Twice as much", "Ten times as much", "Error falls with the square root of the sample size."],
+   ["What is statistical power?", "The chance of detecting a real effect", "The chance of a false alarm", "The size of the effect", "Low power means real effects are often missed."]
+  ]
+ },
+ "warehouse": {
+  "easy": [
+   ["What is a data warehouse for?", "Analysis and reporting", "Running the checkout", "Storing office files", "It brings data from many systems together."],
+   ["What does a fact table hold?", "Measurements such as sales amounts", "Product descriptions only", "User passwords", "Dimensions give the facts their context."],
+   ["Which is a typical dimension?", "Date", "Total revenue", "Order count", "You group and filter by dimensions."]
+  ],
+  "medium": [
+   ["A customer moves city and reports must keep the old city for old sales. What do you use?", "A type 2 slowly changing dimension", "Overwriting the city", "Deleting the old sales", "Type 2 adds a new dated row, so history stays correct."],
+   ["What should you decide first when designing a fact table?", "The grain: what one row means", "The colour of the report", "The number of indexes", "An unclear grain leads to double counting."],
+   ["Queries on a huge table always filter by date. What cuts cost and time?", "Partition the table by date", "Select every column", "Store dates as text", "Only the matching partitions are scanned."],
+   ["Why use a surrogate key in a dimension?", "Source keys can change or clash", "It is easier to read aloud", "It hides the data", "It also allows several versions of one customer."]
+  ],
+  "difficult": [
+   ["A sale arrives before its customer record. What is a common approach?", "Add a placeholder dimension row and update it later", "Drop the sale", "Put the sale in another year", "The fact is kept and points to a valid key."],
+   ["Account balance is summed over 30 days, and the total is meaningless. Why?", "It is a semi-additive measure", "It is a dimension", "It is a surrogate key", "Sum it across accounts, but not across time."],
+   ["Joining orders to order lines doubles the shipping cost. What is this?", "Fan-out from mixed grains", "A slow dimension", "A partition error", "The order value repeats for each line. Aggregate to one grain first."]
+  ]
+ },
+ "dbadmin": {
+  "easy": [
+   ["What is a primary key?", "A column that identifies each row", "The database password", "The first table created", "It must be unique and not null."],
+   ["Why take backups?", "To recover from loss or mistakes", "To speed up queries", "To add users", "Keep a copy in another place."],
+   ["What does an index mainly speed up?", "Finding rows", "Deleting the database", "Typing queries", "It adds some work to every write."]
+  ],
+  "medium": [
+   ["How do you know your backups work?", "Restore them regularly as a test", "Check that the files exist", "See that the job is green", "A backup is only proven by a restore."],
+   ["A query is suddenly slow. What do you look at first?", "Its execution plan", "The server's screen size", "The table's name", "The plan shows scans, joins and bad estimates."],
+   ["Two transactions wait for each other's locks. What is this, and what helps?", "A deadlock; take locks in the same order", "A backup; run it at night", "A timeout; add more users", "A consistent order removes the circular wait."],
+   ["An app only reads reports. Which rights should its account have?", "SELECT on the tables it needs", "Full administrator rights", "DROP on all tables", "Least privilege limits damage."]
+  ],
+  "difficult": [
+   ["You must restore to 10:42, just before a bad delete. What do you need?", "A full backup and the logs since then", "Only last night's backup", "A read replica", "Point-in-time recovery replays the logs. A replica copies the delete."],
+   ["In a transaction, the same query returns new rows the second time. What is this called?", "A phantom read", "A dirty read", "A lost update", "Serializable isolation prevents it."],
+   ["In PostgreSQL, a table grows though its row count is steady. What is a likely cause?", "Dead rows that vacuum cannot keep up with", "Too many users", "A missing primary key", "Updates leave old versions. Look for long transactions too."]
+  ]
+ },
+ "datagov": {
+  "easy": [
+   ["What is personal data?", "Data that relates to an identifiable person", "Any data on a laptop", "Only medical records", "Names, emails and device ids can all count."],
+   ["What is a data catalogue for?", "Finding and understanding data", "Selling data", "Deleting data", "It lists what exists, what it means and who owns it."],
+   ["What does a data steward do?", "Looks after data quality and definitions", "Repairs servers", "Designs logos", "The role works closely with the data owner."]
+  ],
+  "medium": [
+   ["Nobody knows who decides what 'active customer' means. What is missing?", "A data owner and an agreed definition", "A faster database", "Another dashboard", "Ownership and a glossary settle meaning."],
+   ["A person asks for their data to be deleted under GDPR. What makes this feasible?", "Knowing where personal data is stored", "Keeping every copy forever", "Encrypting the request", "You can only delete what you can find. Lawful exceptions may apply."],
+   ["Analysts need customer data for trends, not identities. What do you give them?", "Masked or aggregated data", "Full access with a warning", "The production password", "Share the least data that does the job."],
+   ["A report number looks wrong. What shows where it came from?", "Data lineage", "A password policy", "A font guide", "It traces the data from source to report."]
+  ],
+  "difficult": [
+   ["Names are replaced with codes, and a key table is kept. Under GDPR, is it still personal data?", "Yes, it is only pseudonymised", "No, it is anonymous", "No, as codes are not names", "People can be identified again using the key."],
+   ["Emails collected for receipts are now wanted for advertising. What is the issue?", "The purpose has changed", "The emails are too old", "The file is too large", "Purpose limitation applies, so a valid legal basis is needed."],
+   ["Names are removed, but postcode, birth date and sex remain. What is the risk?", "People can be re-identified by combining them", "The data is now random", "None, as the names are gone", "Combinations are often unique. Generalise or suppress them."]
+  ]
+ },
+ "cv": {
+  "easy": [
+   ["What is a digital image made of?", "Pixels", "Vectors of words", "Sound waves", "Each pixel holds colour values."],
+   ["How many channels does an RGB image have?", "3", "1", "10", "Red, green and blue."],
+   ["Which network type is classic for images?", "Convolutional neural network", "Linear regression", "Decision table", "Filters pick up local patterns."]
+  ],
+  "medium": [
+   ["You must count the cars in a photo and mark where they are. What task is it?", "Object detection", "Image classification", "Image compression", "Classification gives one label. Detection also gives positions."],
+   ["A model works on studio photos but fails in low light. What helps most?", "Training data that includes low light", "A smaller test set", "More layers only", "Training data should reflect real conditions. Augmentation helps."],
+   ["What does IoU measure in detection?", "Overlap between predicted and true boxes", "Speed of the model per image", "Number of objects missed", "It divides the intersection of the boxes by their union."],
+   ["You need the exact outline of a tumour, pixel by pixel. What task is it?", "Segmentation", "Classification", "Detection with boxes", "Every pixel gets a label."]
+  ],
+  "difficult": [
+   ["A detector draws five boxes on one car. What removes the extras?", "Non-maximum suppression", "Max pooling", "Histogram equalisation", "It keeps the best box and drops those that overlap it."],
+   ["Random horizontal flips hurt a model that reads road signs. Why?", "A flip can change the meaning", "Flips add noise to the colours", "Flips reduce the image size", "Left and right arrows swap. Augmentation must keep the label true."],
+   ["A scan model scores 99% but fails at a new hospital. What may it have learned?", "Marks or settings of the first scanner", "Too much about anatomy", "How to segment", "This is shortcut learning. Split and test by site."]
+  ]
+ },
+ "mlops": {
+  "easy": [
+   ["What does deploying a model mean?", "Making it available for real use", "Deleting old versions", "Labelling the data", "For example, behind an API."],
+   ["What does a model registry store?", "Model versions and their details", "User passwords", "Source images only", "It shows which version is live."],
+   ["Why log each training run?", "To compare and repeat results", "To fill the disk", "To slow training down", "Track settings, data and metrics."]
+  ],
+  "medium": [
+   ["A model's accuracy drops slowly in production, though no code changed. Why?", "The input data has drifted", "The model file has worn out", "The server clock is wrong", "Watch inputs and outcomes, and retrain when they shift."],
+   ["You must reproduce a model from six months ago. What do you need?", "Versions of the code, data and settings", "Only the final accuracy", "The name of the author", "All three together determine the result."],
+   ["Features are computed one way in training and another way live. What is this called?", "Training-serving skew", "Overfitting", "Early stopping", "Sharing the feature code avoids it."],
+   ["Predictions are needed once a night for all customers. What is simplest?", "A batch job", "A real-time API", "A mobile app", "Batch is cheaper and easier to run."]
+  ],
+  "difficult": [
+   ["You want to test a new model on live traffic with no effect on users. How?", "Shadow deployment", "A canary release", "A full switch", "It gets the same requests, but its answers are only logged."],
+   ["True labels arrive 60 days late. What can you watch today?", "Shifts in inputs and predictions", "The final accuracy", "Nothing at all", "Drift is an early sign, though not proof of worse results."],
+   ["Training joins today's customer data to last year's events. What is the risk?", "Future data leaks into training", "The join is too fast", "The model gets smaller", "Use values as they were at the time: a point-in-time join."]
+  ]
+ },
+ "linux": {
+  "easy": [
+   ["Which command shows the current folder?", "pwd", "ls", "cd", "cd changes it."],
+   ["Which command runs another as administrator?", "sudo", "man", "top", "Use it only when needed."],
+   ["Which folder holds most system configuration?", "/etc", "/tmp", "/home", "/home holds the users' files."]
+  ],
+  "medium": [
+   ["The disk is full. Which command shows which folders use the space?", "du -sh *", "ps aux", "chmod 755 *", "df shows space per disk. du shows usage per folder."],
+   ["A file has mode 640. Who can read it?", "The owner and the group", "Everyone", "Only the owner", "6 is read and write, 4 is read, 0 is none for others."],
+   ["A systemd service will not start. Where do you look for the reason?", "journalctl -u name", "crontab -l", "uname -a", "It shows the log for that service."],
+   ["Which command shows which process is using port 8080?", "ss -ltnp", "df -h", "ls -l", "Run it with sudo to see all processes."]
+  ],
+  "difficult": [
+   ["df shows a full disk, but du finds little. What is a likely cause?", "A deleted file is still open", "The disk is unplugged", "The files are too small", "Find it with lsof +L1, then restart that process."],
+   ["The disk has free space, but files cannot be created: 'no space left'. Why?", "It has run out of inodes", "The CPU is busy", "The file name is too short", "Many tiny files can use them up. Check df -i."],
+   ["Load average is 20 on 4 cores, but the CPU is mostly idle. What is likely?", "Processes are waiting for disk I/O", "There are too few users", "The clock is wrong", "Linux load includes tasks in uninterruptible sleep."]
+  ]
+ },
+ "networking": {
+  "easy": [
+   ["What does DNS do?", "Turns names into IP addresses", "Encrypts traffic", "Assigns cables", "It is like a phone book for the internet."],
+   ["Which port does HTTPS use by default?", "443", "80", "22", "80 is for HTTP and 22 for SSH."],
+   ["What does DHCP do?", "Gives devices an IP address", "Blocks viruses", "Speeds up Wi-Fi", "It also sends the gateway and DNS servers."]
+  ],
+  "medium": [
+   ["You can ping 8.8.8.8 but not google.com. What is the likely fault?", "DNS", "The network cable", "The default gateway", "Traffic flows, but names are not being resolved."],
+   ["How many usable host addresses does a /24 network have?", "254", "256", "128", "Two of the 256 are the network and broadcast addresses."],
+   ["Why does a video call usually use UDP?", "Late packets are worse than lost ones", "UDP guarantees delivery", "UDP encrypts the traffic", "Resending old audio or video would only add delay."],
+   ["Two computers in one subnet want to talk. What finds the MAC address?", "ARP", "DNS", "NAT", "A router is not needed in the same subnet."]
+  ],
+  "difficult": [
+   ["Small requests work over a VPN, but large ones hang. What is likely?", "An MTU problem", "A wrong password", "A DNS failure", "Large packets are dropped. Lower the MTU or fix path discovery."],
+   ["Are 10.0.1.130 and 10.0.1.120 in the same /25 network?", "No", "Yes", "Only with DHCP", "A /25 splits at .128."],
+   ["Connection attempts time out, rather than being refused. What does it suggest?", "A firewall drops the packets", "The service is running well", "The port is closed on a reachable host", "A closed port usually answers with a reset."]
+  ]
+ },
+ "itsupport": {
+  "easy": [
+   ["A computer will not turn on. What do you check first?", "The power and cables", "The hard disk software", "The web browser", "Start with the simplest cause."],
+   ["What is a ticket?", "A record of a request or fault", "A software licence", "A user's password", "It shows who, what and when."],
+   ["A program has frozen on Windows. What can close it?", "Task Manager", "Paint", "Disk Cleanup", "Press Ctrl, Shift and Esc."]
+  ],
+  "medium": [
+   ["A caller says they are a manager and urgently need a password reset. What do you do?", "Verify their identity first", "Reset it, as it is urgent", "Tell them the old password", "Urgency and rank are common social engineering tricks."],
+   ["Many users report the same fault within minutes. What do you do?", "Log a major incident and link the reports", "Fix each computer one by one", "Ask them all to restart daily", "One shared cause needs one coordinated response."],
+   ["In ITIL terms, what is a problem?", "The underlying cause of incidents", "A single user's request", "A planned change", "Incident work restores service. Problem work removes the cause."],
+   ["One user cannot print, but everyone else can. Where do you look?", "At that user's computer and settings", "At the printer's paper", "At the office internet", "The scope of a fault points to its cause."]
+  ],
+  "difficult": [
+   ["A PC shows an address starting 169.254. What does it mean?", "It got no address from DHCP", "It is on a guest network", "It has a virus", "Windows gave itself a link-local address."],
+   ["An account locks again minutes after each reset. What is a likely cause?", "An old password saved on another device", "A broken keyboard", "A full mailbox", "Phones, mapped drives and services keep trying it."],
+   ["A user clicked a link and files are being encrypted. What do you do first?", "Disconnect the computer from the network", "Start a backup", "Delete the encrypted files", "Isolate it to stop the spread, then call the security team."]
+  ]
+ },
+ "sysadmin": {
+  "easy": [
+   ["What is Active Directory for?", "Managing users and computers centrally", "Editing photos", "Browsing the web", "It handles logins and rights in a Windows domain."],
+   ["Why use groups for permissions?", "Rights are easier to manage", "Groups are faster to type", "Files get smaller", "Change the group once, not every user."],
+   ["What is a virtual machine?", "A computer that runs as software", "A broken server", "A type of cable", "One host can run many."]
+  ],
+  "medium": [
+   ["You must patch 50 production servers. What is the safest approach?", "Test, then roll out in groups with a rollback plan", "Patch them all at once at night", "Wait until one of them fails", "Groups limit the damage if a patch misbehaves."],
+   ["An employee leaves the company today. What do you do first with their account?", "Disable it", "Delete it with all the files", "Leave it until month end", "Disabling stops access and keeps the data for handover."],
+   ["Is a virtual machine snapshot a backup?", "No, it depends on the same storage", "Yes, it is a full copy elsewhere", "Yes, if it is taken daily", "If the storage fails, both the machine and the snapshot are lost."],
+   ["What does the 3-2-1 backup rule say?", "3 copies, 2 types of media, 1 off site", "3 servers, 2 admins, 1 office", "3 days, 2 weeks, 1 month", "An attack or fire should not reach every copy."]
+  ],
+  "difficult": [
+   ["Ransomware also encrypted the backups. What would have helped?", "Offline or immutable copies", "More frequent backups to the same share", "Larger disks", "The attacker must not be able to change them."],
+   ["Kerberos logins fail on one server, but its passwords are right. What do you check?", "Its clock", "Its wallpaper", "Its disk size", "The default limit is a difference of 5 minutes."],
+   ["A cluster has two nodes and the link between them fails. What prevents both from taking over?", "A quorum witness", "A larger cache", "A second screen", "This avoids split brain, as only one side has a majority."]
+  ]
+ },
+ "iac": {
+  "easy": [
+   ["What is infrastructure as code?", "Describing infrastructure in files", "Writing apps for servers", "Drawing network maps", "It can be reviewed, versioned and repeated."],
+   ["Which tool is made for infrastructure as code?", "Terraform", "Photoshop", "Jira", "Pulumi and CloudFormation are others."],
+   ["Why keep these files in Git?", "To see and review every change", "To make servers faster", "To hide them", "You can also go back to an older version."]
+  ],
+  "medium": [
+   ["Someone changed a server by hand and Terraform wants to undo it. What is this called?", "Configuration drift", "A merge conflict", "A cold start", "The real state no longer matches the code."],
+   ["A team shares Terraform. Where should the state file be kept?", "In remote storage with locking", "In each person's laptop folder", "In a chat message", "Locking stops two people from changing things at once."],
+   ["What should you review before running terraform apply?", "The output of terraform plan", "The size of the state file", "The provider's website", "The plan shows what will be created, changed or destroyed."],
+   ["You need the same setup for test and production. What do you use?", "A module with different inputs", "Two copies edited by hand", "One shared server", "The structure stays the same, and only the values differ."]
+  ],
+  "difficult": [
+   ["You rename a resource in Terraform, and the plan wants to destroy it. What helps?", "A moved block", "terraform destroy", "A new provider", "It tells Terraform that the old and new names are one resource."],
+   ["A list item is removed from the middle with count, and others are recreated. What is better?", "for_each with stable keys", "A longer list", "A second count", "count identifies items by position."],
+   ["A database password is passed to a resource in Terraform. Where can it still end up?", "In the state file", "In the provider's logo", "Nowhere at all", "Sensitive only hides output. Restrict and encrypt the state."]
+  ]
+ },
+ "monitoring": {
+  "easy": [
+   ["What are the three common types of telemetry?", "Logs, metrics and traces", "Files, folders and drives", "Users, roles and groups", "Together they show what happened and why."],
+   ["What is an alert for?", "Telling someone that action is needed", "Storing old logs", "Decorating a dashboard", "If nobody needs to act, use a report."],
+   ["What is uptime?", "The share of time a service works", "The age of a server", "The time of the last deploy", "99.9% allows about 43 minutes down a month."]
+  ],
+  "medium": [
+   ["The team ignores alerts because there are too many. What helps most?", "Alert only on user impact that needs action", "Send the alerts to more people", "Raise the alert volume", "Alerts nobody acts on hide the ones that matter."],
+   ["A request passes through six services and is slow. What shows where?", "Distributed tracing", "A CPU graph", "A daily report", "A trace shows the time spent in each service."],
+   ["Average response time is fine, but some users complain. What do you check?", "The 95th and 99th percentiles", "The average again", "The number of servers", "Averages hide a slow tail."],
+   ["Why write logs in a structured format such as JSON?", "They are easy to search and filter", "They use no space", "They hide errors", "You can query by field, such as user or request id."]
+  ],
+  "difficult": [
+   ["Metrics get a user_id label and the system runs out of memory. Why?", "Each value creates a new time series", "Labels must be numbers", "User ids are secret", "This is high cardinality. Keep ids in logs or traces."],
+   ["You average the p99 of ten servers. What is wrong?", "Percentiles cannot be averaged", "p99 is always zero", "Ten servers are too few", "Combine the histograms, then work out the percentile."],
+   ["Which alert best suits a 99.9% target?", "How fast the error budget is burning", "CPU above 80%", "Any single error", "Burn rate ties the alert to user impact."]
+  ]
+ },
+ "sre": {
+  "easy": [
+   ["What does SLO stand for?", "Service level objective", "System log output", "Server load order", "It is the target for how reliable a service should be."],
+   ["What is toil?", "Manual, repeated work that could be automated", "Writing new features", "Team training", "Reducing it frees time for lasting fixes."],
+   ["What is a runbook?", "Steps for handling a known problem", "A list of employees", "A fitness plan", "It helps whoever is on call to act quickly."]
+  ],
+  "medium": [
+   ["The error budget for the month is used up. What is the usual response?", "Pause risky releases and work on reliability", "Lower the target quietly", "Release faster to catch up", "The budget balances speed and reliability."],
+   ["During an outage, what comes first?", "Restoring service", "Finding who caused it", "Writing the report", "Mitigate first, for example with a rollback, then investigate."],
+   ["What makes a post-incident review blameless?", "It looks at how the system allowed the error", "It leaves out what went wrong", "It is written by one person", "People share facts when they are not afraid."],
+   ["How do an SLO and an SLA differ?", "An SLA is a promise with consequences", "An SLO is a legal contract", "They are the same", "The SLO is internal and usually stricter."]
+  ],
+  "difficult": [
+   ["A service depends on three others in series, each 99.9% available. What is the best it can expect?", "About 99.7%", "99.9%", "About 99.99%", "Availabilities multiply, unless you have fallbacks."],
+   ["A service recovers, then retries knock it down again. What helps?", "Backoff with jitter and retry limits", "Faster retries", "More clients", "Retries that arrive together act like a second overload."],
+   ["A service is overloaded. What keeps it useful for some users?", "Shedding low-priority requests early", "Accepting everything into a long queue", "Turning off monitoring", "A long queue makes every answer too late."]
+  ]
+ },
+ "perftest": {
+  "easy": [
+   ["What is response time?", "The time from request to answer", "The time to write a test", "The age of the server", "Users feel this directly."],
+   ["What does throughput measure?", "Requests handled per second", "Errors per user", "Lines of code", "It shows how much work the system does."],
+   ["Which tool is made for load testing?", "JMeter", "Word", "Figma", "k6 and Gatling are others."]
+  ],
+  "medium": [
+   ["You want to know how a system behaves under expected peak traffic. Which test?", "Load test", "Stress test", "Smoke test", "A stress test goes past the expected limit to find the breaking point."],
+   ["Memory climbs slowly over many hours. Which test reveals it?", "Soak test", "Spike test", "Unit test", "Long steady load exposes leaks."],
+   ["The test client is at 100% CPU. What does that mean for the results?", "They may reflect the client, not the server", "They are more accurate", "The server has no limits", "Make sure the load generator is not the bottleneck."],
+   ["Why add think time to a load script?", "Real users pause between actions", "It makes the test shorter", "It hides errors", "Without it, each virtual user is unrealistically busy."]
+  ],
+  "difficult": [
+   ["A tool waits for each reply before sending the next, and the server freezes. What is hidden?", "Many slow requests that were never sent", "The server's name", "The test's start time", "This is coordinated omission. Use a fixed arrival rate."],
+   ["100 requests per second take 0.2 seconds each. How many are in progress on average?", "20", "500", "2", "Little's law: rate times time."],
+   ["Throughput stays flat as users rise, while response time climbs. What does it mean?", "A resource is saturated", "The system scales well", "The test has too few users", "Extra requests only wait. Find the bottleneck."]
+  ]
+ },
+ "uxresearch": {
+  "easy": [
+   ["What is a persona?", "A profile of a typical user group", "A real customer's record", "A company logo", "It should be based on research."],
+   ["What does a usability test observe?", "People trying to do tasks", "People choosing colours", "Developers writing code", "You watch what they do, not only what they say."],
+   ["Which is an open question?", "How do you plan your week?", "Do you plan your week?", "Is your week planned?", "It invites more than yes or no."]
+  ],
+  "medium": [
+   ["Which interview question is least leading?", "Tell me about the last time you booked travel", "Do you like our easy booking page?", "Would you use a faster booking page?", "Asking about real past behaviour avoids hints and guesses."],
+   ["Analytics show users leaving at step 3. What explains why?", "Watching a few users try it", "A larger analytics sample", "A new chart of step 3", "Numbers show where. Observation shows why."],
+   ["In a usability test the participant is stuck and asks for help. What do you say first?", "What would you expect to do here?", "Click the blue button", "That is a silly mistake", "Their reasoning is the finding, so keep it going."],
+   ["You must find how to group menu items. Which method fits?", "Card sorting", "An A/B test", "Eye tracking", "People group topics in the way they expect to find them."]
+  ],
+  "difficult": [
+   ["Five users in a test liked version B. Can you say most customers prefer it?", "No, small tests find problems, not proportions", "Yes, five is enough for that", "Yes, if they all agree", "Use a larger quantitative study to measure preference."],
+   ["A survey gets a 4% response, mostly very happy or angry people. What is this?", "Non-response bias", "Anchoring", "A random sample", "Those who answer differ from those who do not."],
+   ["Everyone tests design A first, then B, and B is faster. What else could explain it?", "Learning from the first round", "The sample is random", "B has more colours", "Vary the order between people (counterbalancing)."]
+  ]
+ },
+ "analysisba": {
+  "easy": [
+   ["What is a requirement?", "Something the solution must do or be", "A type of test", "A project cost", "Good ones are clear and testable."],
+   ["What does a user story describe?", "Who wants what, and why", "How the code works", "The history of the company", "As a..., I want..., so that..."],
+   ["What does a process map show?", "The steps and decisions in the work", "The office floor plan", "The staff salaries", "It helps to find delays and gaps."]
+  ],
+  "medium": [
+   ["A stakeholder asks for 'an export button'. What do you ask first?", "What they need to do with the data", "Which colour it should be", "When it can be released", "The need may have a better solution than the request."],
+   ["Which acceptance criterion is testable?", "Results appear within 2 seconds for 100 users", "The page should be fast", "Users should be happy with it", "It has a clear pass or fail."],
+   ["Two departments give conflicting requirements. What do you do?", "Bring them together and agree with the decision maker", "Pick the more senior one's version", "Build both without telling them", "Make the conflict visible and have it decided by its owner."],
+   ["'The system must handle 500 users at once' is which type?", "Non-functional requirement", "Functional requirement", "Business goal", "It says how well the system works, not what it does."]
+  ],
+  "difficult": [
+   ["Everyone describes the process differently from what the log shows. What do you do?", "Observe the work as it happens", "Trust the manager's version", "Skip that part", "People often describe the ideal, not the exceptions."],
+   ["A change request arrives. What shows which designs and tests it affects?", "A traceability matrix", "A risk score", "A meeting invitation", "It links each requirement to its related items."],
+   ["Six conditions, each yes or no, decide a discount. What describes the rules best?", "A decision table", "A long paragraph", "A mood board", "It shows every combination and exposes gaps."]
+  ]
+ },
+ "techwriting": {
+  "easy": [
+   ["Who should you think of first when writing?", "The reader", "The printer", "The designer", "What they know and need shapes everything."],
+   ["What should you do with an unusual abbreviation?", "Spell it out the first time", "Use it without comment", "Write it in red", "Readers may not know it."],
+   ["Which heading is most useful?", "Reset your password", "Information", "Section 4", "It tells the reader what they can do there."]
+  ],
+  "medium": [
+   ["A setup guide has one long paragraph of actions. What is better?", "Numbered steps, one action each", "A longer introduction", "Smaller text", "Readers follow along while doing the task."],
+   ["Which instruction is clearest?", "Select Save", "The Save button should be selected by the user", "Saving can now be performed", "Address the reader and start with the action."],
+   ["API docs keep going out of date. What helps most?", "Update them in the same change as the code", "Rewrite them once a year", "Remove the examples", "Docs reviewed with the code change stay true."],
+   ["Where should a warning about losing data go?", "Before the step", "After the step", "In the appendix", "Readers act as they read."]
+  ],
+  "difficult": [
+   ["A page mixes a tutorial, a full reference and theory. What is better?", "Separate pages for each need", "A smaller font", "One longer page", "Learning, looking up and understanding are different tasks."],
+   ["Text will be translated into 12 languages. What helps most?", "Short sentences and one term per idea", "Idioms and jokes", "Text inside images", "Consistent terms lower cost and errors."],
+   ["Many readers leave a page and then open a support ticket. What do you do first?", "Compare the tickets with what the page says", "Add more pages", "Remove the search box", "It shows what people looked for and did not find."]
+  ]
+ },
+ "salesforce": {
+  "easy": [
+   ["What is an object in Salesforce?", "A table for one kind of record", "A physical item", "A user password", "Account and Contact are standard objects."],
+   ["What is a lead?", "A possible customer not yet qualified", "A team manager", "A closed sale", "It can be converted to an account, contact and opportunity."],
+   ["What shows records in rows, with filters and totals?", "A report", "A profile", "A sandbox", "Dashboards show reports as charts."]
+  ],
+  "medium": [
+   ["A trigger runs a SOQL query inside a for loop. What is the risk?", "It hits governor limits on bulk updates", "It runs only for administrators", "It turns off sharing rules", "Query once outside the loop and use a map."],
+   ["A simple field update is needed when a record changes. What do you consider first?", "A record-triggered flow", "A custom Apex web service", "An external integration", "Use declarative tools first, where they fit."],
+   ["Apex code must reach 75% of what before production deployment?", "Test coverage", "CPU time", "Storage", "Good tests also assert results, beyond covering lines."],
+   ["Users need extra access without changing their profile. What do you use?", "A permission set", "A new org", "A validation rule", "It adds rights and never takes them away."]
+  ],
+  "difficult": [
+   ["How do a lookup and a master-detail relation differ on delete?", "In master-detail, deleting the parent deletes the children", "In a lookup, the children are always deleted", "There is no difference", "Master-detail also passes sharing on and allows roll-up summaries."],
+   ["An Apex class shows records the user should not see. What is likely missing?", "with sharing", "a test class", "a future method", "Object and field access must be enforced as well."],
+   ["You must process 5 million records in Apex. What fits?", "Batch Apex", "A trigger", "A formula field", "Each batch gets its own governor limits."]
+  ]
+ },
+ "sap": {
+  "easy": [
+   ["What kind of software is SAP S/4HANA?", "An ERP system", "A photo editor", "A web browser", "It links finance, purchasing, sales and more."],
+   ["What is ABAP?", "SAP's programming language", "A type of invoice", "A server brand", "It is used for custom reports and extensions."],
+   ["What does the MM module cover?", "Materials management", "Money markets", "Machine monitoring", "SD covers sales and FI covers finance."]
+  ],
+  "medium": [
+   ["In ABAP, you run SELECT inside a LOOP over 10,000 rows. What is better?", "Fetch the data at once with a join", "Add a COMMIT in the loop", "Use a longer variable name", "One set-based read avoids 10,000 round trips."],
+   ["What does a transport request do?", "Moves changes between SAP systems", "Ships goods to a customer", "Backs up the database", "Changes go from development to quality to production."],
+   ["What makes SAP HANA fast for analytics?", "In-memory, column-based storage", "Storing the data in text files", "Limiting users to one report", "Columns compress well, and memory avoids slow disk reads."],
+   ["What is Fiori?", "SAP's design and apps for users", "A database", "A backup tool", "It gives role-based apps in the browser."]
+  ],
+  "difficult": [
+   ["FOR ALL ENTRIES runs with an empty driver table. What happens?", "It ignores the condition and may read all rows", "It reads no rows", "It stops with a syntax error", "Always check that the table is not empty."],
+   ["What does 'clean core' advise?", "Extend through released interfaces, not modifications", "Delete old customers", "Write all code in the kernel", "Upgrades then break less."],
+   ["A report joins and sums millions of rows in ABAP loops. What suits HANA better?", "Push the work down with a CDS view", "Load all rows into memory first", "Add more loops", "The database does the sums, and only the results travel."]
+  ]
+ },
+ "servicenow": {
+  "easy": [
+   ["What is ServiceNow mostly used for?", "Managing IT services and workflows", "Editing videos", "Designing houses", "Requests, incidents and changes run on it."],
+   ["What is an incident?", "An unplanned interruption to a service", "A new laptop order", "A holiday request", "The aim is to restore service quickly."],
+   ["Where do users order a new laptop?", "The service catalogue", "The system log", "The update set list", "Items can start an approval flow."]
+  ],
+  "medium": [
+   ["You must show a message as soon as a user changes a form field. What do you use?", "A client script (onChange)", "A business rule", "A scheduled job", "Client scripts run in the browser. Business rules run on the server."],
+   ["A field must be mandatory only for high priority. What is the simplest tool?", "A UI policy", "A new table", "A script include", "UI policies set mandatory, visible and read-only without code."],
+   ["What does the CMDB hold?", "Configuration items and their relationships", "Employee salaries", "Email templates", "It shows which services depend on which components."],
+   ["How do you move configuration from development to test?", "An update set", "A screenshot", "An email to the admin", "It captures changes so they can be applied elsewhere."]
+  ],
+  "difficult": [
+   ["A business rule changes current and calls current.update(). What is the risk?", "It can trigger itself again", "It deletes the record", "It needs a UI policy", "Use a before rule, which saves the change without update()."],
+   ["A client script is slow because it uses GlideRecord. What is better?", "GlideAjax with a script include", "More client scripts", "A longer timeout", "One asynchronous call returns only what is needed."],
+   ["Users see 'rows removed by security constraints'. What is the cause?", "An access control rule", "A full disk", "A broken form", "ACLs hide the rows this user may not read."]
+  ]
+ },
+ "powerplatform": {
+  "easy": [
+   ["Which tool builds apps with little code?", "Power Apps", "Outlook", "OneDrive", "Canvas and model-driven are its two main types."],
+   ["What starts a flow in Power Automate?", "A trigger", "A variable", "A connector licence", "For example, a new email or a schedule."],
+   ["Which tool is for reports and dashboards?", "Power BI", "Power Pages", "Power Automate", "Power Pages builds websites."]
+  ],
+  "medium": [
+   ["A Power Apps gallery shows only the first 500 matches of a large list. Why?", "The query is not delegated to the data source", "The gallery is too small on the page", "The list has too many columns", "Non-delegable formulas run on a limited set of rows in the app."],
+   ["An approval email should go out when a list item is added. What do you use?", "Power Automate", "Power BI", "Excel macros", "A flow can start from the new item and handle the approval."],
+   ["How should apps move from development to production?", "As a solution between environments", "By rebuilding them by hand", "By sharing your own login", "Solutions package the app, its flows and its tables together."],
+   ["A canvas app must remember a value on all its screens. What do you use?", "Set, for a global variable", "UpdateContext", "A label", "UpdateContext keeps a value on one screen only."]
+  ],
+  "difficult": [
+   ["A flow fails halfway and nobody notices. What do you add?", "A step that runs after failure and sends an alert", "A second trigger", "A longer flow name", "Use scopes with 'configure run after'."],
+   ["How do you stop company data going to a personal social account through a flow?", "A data loss prevention policy", "A hidden button", "A shared password", "It controls which connectors can be used together."],
+   ["A flow updates the item that triggers it and runs forever. What fixes it?", "A trigger condition", "A delay of one minute", "A second flow", "It then ignores changes that the flow made itself."]
+  ]
+ },
+ "rpa": {
+  "easy": [
+   ["What does RPA stand for?", "Robotic process automation", "Rapid program analysis", "Remote power access", "Software robots copy what people do on screen."],
+   ["Which task suits RPA?", "Copying data between two systems", "Negotiating a contract", "Designing a logo", "It is repeated and follows clear rules."],
+   ["What is an attended bot?", "One that a person starts and works with", "One that runs alone on a server", "One that is broken", "Unattended bots run without a person."]
+  ],
+  "medium": [
+   ["Which process is the best candidate for RPA?", "High volume, rule-based and stable", "Rare and based on judgement", "Changing every week", "Stable rules and volume give a return on the effort."],
+   ["A bot breaks whenever the window moves. What was likely used?", "Screen coordinates instead of element selectors", "A queue instead of a list", "A log file instead of an email", "Selectors find the element wherever it is."],
+   ["One of 500 invoices is invalid. What should the bot do?", "Log it for a person and continue", "Stop the whole run", "Guess the missing value", "Business exceptions should not block the other items."],
+   ["A system offers a stable API. What should the bot use?", "The API", "The screen", "Printed pages", "It is faster and does not break when the screen changes."]
+  ],
+  "difficult": [
+   ["Five bots must share 10,000 items without doing any twice. What do you use?", "A work queue with item status", "A shared spreadsheet", "One long email", "Each item is locked for one bot and can be retried."],
+   ["A bot dies after paying an invoice but before marking it. What prevents a second payment?", "Check the target system before paying", "Restart it faster", "Pay in larger batches", "Assume any step can be repeated."],
+   ["A bot fails on slow days because a page is not ready. What is the best fix?", "Wait for the element, with a limit", "A fixed 30-second pause", "Run it only at night", "Fixed pauses are slow and still fail sometimes."]
+  ]
+ },
+ "embedded": {
+  "easy": [
+   ["What is a microcontroller?", "A small computer on one chip", "A large server", "A type of battery", "It holds a processor, memory and pins."],
+   ["What does GPIO let you do?", "Read and set pins", "Print documents", "Browse the web", "For example, read a button or light an LED."],
+   ["What does an ADC do?", "Turns a voltage into a number", "Turns text into speech", "Charges a battery", "It lets software read analogue sensors."]
+  ],
+  "medium": [
+   ["What belongs in an interrupt handler?", "A short task that sets a flag or stores data", "A long calculation with delays", "Printing a full report", "Long handlers delay other interrupts. Do the work in the main loop."],
+   ["A variable changed in an interrupt never seems to update in the main loop. What is missing?", "volatile", "const", "static", "volatile tells the compiler to read it from memory every time."],
+   ["A device in the field hangs now and then. What recovers it automatically?", "A watchdog timer", "A larger battery", "A brighter LED", "It resets the device if the software stops responding."],
+   ["One button press counts several times. What is missing?", "Debouncing", "A faster clock", "More memory", "Contacts bounce for a few milliseconds."]
+  ],
+  "difficult": [
+   ["A low-priority task holds a lock that a high-priority task needs, and a medium one runs. What is this?", "Priority inversion", "A stack overflow", "Clock drift", "Priority inheritance in the mutex solves it."],
+   ["The main loop reads a 32-bit counter on an 8-bit chip while an interrupt changes it. What is the risk?", "It may read half old and half new bytes", "The interrupt stops for good", "The counter turns negative", "Turn interrupts off briefly for the read. volatile is not enough."],
+   ["Why avoid malloc in long-running firmware?", "Memory can fragment and requests then fail", "It is not part of C", "It drains the battery at once", "Static allocation keeps memory use known."]
+  ]
+ },
+ "blockchain": {
+  "easy": [
+   ["What is a blockchain?", "A shared ledger of linked blocks", "A type of password", "A cloud provider", "Each block refers to the one before it."],
+   ["What is a smart contract?", "Code that runs on a blockchain", "A signed PDF", "A legal adviser", "It runs the same way on every node."],
+   ["What is a private key for?", "Signing transactions", "Viewing public blocks", "Naming a wallet", "Whoever has it controls the funds."]
+  ],
+  "medium": [
+   ["A contract sends funds before updating the balance. What is the risk?", "Reentrancy", "Gas refunds", "A chain fork", "Update state before the external call."],
+   ["You find a bug in a deployed contract. What is true?", "Its code cannot simply be edited", "You can fix it on the server", "Miners will fix it for you", "Code is immutable unless an upgrade pattern was planned, so audit first."],
+   ["Why is private data unsuitable for a public chain, even in a private variable?", "Anyone can read the chain's storage", "Private variables cost nothing", "It is deleted after a day", "private only limits access from other contracts."],
+   ["What does gas pay for on Ethereum?", "Computation and storage", "Internet access", "Account names", "More work costs more gas."]
+  ],
+  "difficult": [
+   ["A contract uses block data to pick a lottery winner. What is wrong?", "Validators can influence or predict it", "It costs no gas", "It works only once", "Use a verifiable random source."],
+   ["A loan contract takes its price from one exchange pool. What is the danger?", "A flash loan can move the price", "The price has too many decimals", "The pool may be renamed", "Use a robust oracle or a time-weighted price."],
+   ["Why include a nonce in a message that users sign for a contract?", "To stop the signature being used again", "To make the message shorter", "To hide the sender", "Add the chain id and contract address too."]
+  ]
+ },
+ "gamedev": {
+  "easy": [
+   ["What is a sprite?", "A 2D image in a game", "A sound file", "A game server", "Characters and items in 2D games are often sprites."],
+   ["What does FPS mean for performance?", "Frames per second", "Files per scene", "Functions per script", "60 FPS leaves about 16.7 ms per frame."],
+   ["What does a collider do?", "Defines a shape for contact", "Plays music", "Saves the game", "It is often simpler than the visible model."]
+  ],
+  "medium": [
+   ["Movement is faster on a computer with a higher frame rate. What was forgotten?", "Multiplying by delta time", "Adding more textures", "Using a 3D camera", "Delta time makes speed independent of the frame rate."],
+   ["Hundreds of bullets are created and destroyed, causing stutter. What helps?", "Object pooling", "A larger map", "More light sources", "Reusing objects avoids allocation and garbage collection spikes."],
+   ["Fast bullets pass through thin walls. What helps?", "Continuous collision detection or a raycast", "A lower screen resolution", "Thinner bullets", "Between two frames the bullet skips over the wall entirely."],
+   ["Where should physics forces be applied in Unity?", "FixedUpdate", "Start", "OnGUI", "It runs at the fixed physics rate."]
+  ],
+  "difficult": [
+   ["In an online shooter, where must hits be decided to limit cheating?", "On the server", "On the shooter's computer", "On the target's computer", "Clients can be changed, so do not trust them."],
+   ["Player movement feels slow online because of delay. What hides it?", "Client prediction, corrected by the server", "A lower frame rate", "A larger map", "The move shows at once and is adjusted if the server disagrees."],
+   ["A scene has thousands of the same tree and too many draw calls. What helps?", "GPU instancing", "More materials", "A second camera", "One call draws many copies of the same mesh."]
+  ]
+ },
+ "aidev": {
+  "easy": [
+   ["What should you do with AI-written code before merging it?", "Read it and test it", "Merge it if it compiles", "Rewrite it all by hand", "You are responsible for the code, whoever or whatever wrote it."],
+   ["What helps a coding assistant follow your project's conventions?", "Relevant files and written project rules", "A faster keyboard", "Asking the same question twice", "It can only follow conventions it can see."],
+   ["Which of these should never go into a prompt?", "A production password", "A function name", "An error message with no private data", "Secrets can end up in logs or with a third party."]
+  ],
+  "medium": [
+   ["An assistant suggests a package you have never heard of. What comes first?", "Check that it exists and is trustworthy", "Install it and see whether it works", "Ask the assistant if it is sure", "Assistants can invent package names, and attackers register them."],
+   ["You want a large feature built by a coding agent. What works best?", "Small steps, each with a check", "One prompt covering everything", "No plan, so it stays creative", "Small changes are easier to review and to undo."],
+   ["An agent makes a failing test pass by editing the test. What do you do?", "Check the intended behaviour, then fix the code or the test", "Accept it, as the suite is green", "Delete the test", "A passing test proves nothing if its expectation was bent to fit."],
+   ["The assistant uses a method that your library version does not have. What is the likely cause?", "It learned from a different version", "The compiler is broken", "Your editor needs a restart", "Give it the version or the current documentation."]
+  ],
+  "difficult": [
+   ["A coding agent can run shell commands. Which setup limits the damage of a mistake?", "A sandbox with least privilege", "An admin account with full logs", "A prompt asking it to be careful", "Limits outside the model hold even when the model is wrong."],
+   ["The same assistant writes the code and its tests. What is the main risk?", "Both can share the same wrong assumption", "The tests will run too slowly", "The code cannot be refactored later", "Derive the expected results from the requirement, not from the code."],
+   ["How do you best judge whether an AI tool helps a team?", "Compare delivery time and defects before and after", "Count the lines of code it writes", "Count the suggestions people accept", "More code is not more value. Look at outcomes, including rework."]
+  ]
+ }
+}

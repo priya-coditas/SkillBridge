@@ -1,0 +1,5 @@
+declare module 'pdfmake/build/standard-fonts/*' {
+  import type { TFontContainer } from 'pdfmake/interfaces'
+  const container: TFontContainer
+  export default container
+}
