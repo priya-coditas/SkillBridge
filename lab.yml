@@ -1,0 +1,15 @@
+# Tells Coditas Lab how to build and run SkillBridge.
+version: 1
+name: skillbridge              # becomes skillbridge.coditas.net
+runtime: node22
+
+build:
+  # The app is static files with no server of its own, so a small file server (serve) is added here.
+  install: npm ci && npm install --no-save serve@14.2.8
+  command: npm run build
+
+services:
+  web:
+    start: node_modules/.bin/serve -s dist -l $PORT
+    port: 3000
+    healthcheck: /
