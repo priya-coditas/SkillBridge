@@ -38,7 +38,7 @@ export default function DocumentReview({ kind, title, start, onEdit, onClose }: 
   const [style, setStyle] = useState<PdfStyle>('plain')
   const [active, setActive] = useState('')
   const body = useRef<HTMLDivElement>(null)
-  const parts = useMemo(() => (draft ? markSkills(draft) : []), [draft])
+  const parts = useMemo(() => (draft ? markSkills(draft, kind === 'jd' ? 'job' : 'resume') : []), [draft, kind])
   const found = [...new Set(parts.flatMap((p) => p.skill ?? []))]
   const wrapped = !!resumeDoc?.name.toLowerCase().endsWith('.pdf')
   const blocks = useMemo(() => (onEdit ? parseResume(draft, wrapped) : []), [draft, wrapped, !onEdit])

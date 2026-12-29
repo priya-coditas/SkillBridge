@@ -41,6 +41,25 @@ describe('findSkills', () => {
   })
 })
 
+describe('skills that are ruled out', () => {
+  it.each([
+    ['I have no experience with Kubernetes. Want to learn Rust and React.', []],
+    ['I have not used Docker, but I know Python', ['python']],
+    ['No PHP, Ruby or Java', []],
+    ['We do not use PHP, Python is our main language', ['python']],
+    ['No degree needed, Python is enough', ['python']],
+    ['Java is not required. SQL is.', ['sql']],
+    ['Want to learn more about React', ['react']],
+    ['Not only Python but also Java', ['java', 'python']],
+  ])('%s', (text, expected) => expect(ids(text)).toEqual(expected))
+
+  it('still counts a skill that is named elsewhere', () => {
+    expect(findSkills('No Java at school. Used Java at Acme.').find((s) => s.id === 'java')?.hits).toHaveLength(1)
+  })
+
+  it('is not highlighted', () => expect(markSkills('No experience with Docker').some((p) => p.skill)).toBe(false))
+})
+
 describe('markSkills', () => {
   it('splits text without losing any of it', () => {
     const text = 'Built with React, C++ and GitHub Actions.'

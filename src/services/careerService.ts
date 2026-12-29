@@ -1,5 +1,6 @@
 import courses from '../data/courses.json'
 import skills from '../data/skills.json'
+import { discounted, type Reading, type Span } from './negation'
 
 export interface FoundSkill { id: string; evidence: string }
 export type Course = (typeof courses)[number]
@@ -15,7 +16,6 @@ interface Skill {
   listed?: string[] // everyday words, such as "Go": counted only where they read as a technology
   except?: string[] // longer phrases that mean something else, such as "GitHub Copilot" for Git
 }
-export interface Span { start: number; end: number }
 
 // Whole terms only, so "Java" does not match "JavaScript" and "C++" stays intact. Longest first.
 const anyOf = (terms: string[]) => [...terms].sort((a, b) => b.length - a.length).map((a) => a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+')).join('|')
@@ -37,9 +37,9 @@ const matchers = (skills as Skill[]).map((s) => ({
 
 const spans = (text: string, pattern: RegExp): Span[] => [...text.matchAll(pattern)].map((m) => ({ start: m.index, end: m.index + m[0].length }))
 
-/** Every place the text names each skill, in order and without overlaps within a skill. */
-export function findSkills(text: string): { id: string; hits: Span[] }[] {
-  return matchers.flatMap(({ id, find, except }) => {
+/** Every place the text names each skill, in order and without overlaps within a skill. Skills it rules out are left out (see negation.ts). */
+export function findSkills(text: string, reading: Reading = 'resume'): { id: string; hits: Span[] }[] {
+  const named = matchers.flatMap(({ id, find, except }) => {
     const barred = except ? spans(text, except) : []
     const hits: Span[] = []
     for (const hit of find.flatMap((p) => spans(text, p)).sort((a, b) => a.start - b.start || b.end - a.end)) {
@@ -47,13 +47,15 @@ export function findSkills(text: string): { id: string; hits: Span[] }[] {
     }
     return hits.length ? [{ id, hits }] : []
   })
+  const out = discounted(text, named.flatMap((s) => s.hits).sort((a, b) => a.start - b.start || b.end - a.end), reading)
+  return out.size ? named.map((s) => ({ ...s, hits: s.hits.filter((h) => !out.has(h.start)) })).filter((s) => s.hits.length) : named
 }
 
 export interface TextPart { text: string; skill?: string }
 
 /** Splits text into plain parts and parts that name a skill, for highlighting. */
-export function markSkills(text: string): TextPart[] {
-  const hits = findSkills(text)
+export function markSkills(text: string, reading?: Reading): TextPart[] {
+  const hits = findSkills(text, reading)
     .flatMap(({ id, hits }) => hits.map((h) => ({ id, ...h })))
     .sort((a, b) => a.start - b.start || b.end - a.end)
   const parts: TextPart[] = []
@@ -69,8 +71,8 @@ export function markSkills(text: string): TextPart[] {
 }
 
 /** Keyword matching against the skill list. A model-backed version can replace this behind your own backend. */
-export function extractSkills(text: string): FoundSkill[] {
-  return findSkills(text).map(({ id, hits: [first] }) => ({ id, evidence: text.slice(Math.max(0, first.start - 30), first.end + 30).replace(/\s+/g, ' ').trim() }))
+export function extractSkills(text: string, reading?: Reading): FoundSkill[] {
+  return findSkills(text, reading).map(({ id, hits: [first] }) => ({ id, evidence: text.slice(Math.max(0, first.start - 30), first.end + 30).replace(/\s+/g, ' ').trim() }))
 }
 
 export interface PathStep { course: Course; reason: string }

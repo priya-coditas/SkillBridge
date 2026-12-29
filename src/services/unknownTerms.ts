@@ -29,7 +29,7 @@ export function unknownTerms(text: string): string[] {
   const keep = (term: string) => { if (!found.has(term.toLowerCase())) found.set(term.toLowerCase(), term) }
 
   for (const line of text.split(/\n|(?<=[.;])\s+/)) {
-    const hits = findSkills(line).flatMap((s) => s.hits)
+    const hits = findSkills(line, 'all').flatMap((s) => s.hits)
     if (SKIP_LINE.test(line) || !(hits.length || CUE.test(line))) continue
     // Too broad to score: it could mean anything from using a chatbot to training models.
     if (/(?<![A-Za-z0-9/-])(?:AI|[Aa]rtificial [Ii]ntelligence)(?![A-Za-z0-9/-])/.test(line) && !hits.some((h) => /\bAI\b/i.test(line.slice(h.start, h.end)))) keep('AI (general)')

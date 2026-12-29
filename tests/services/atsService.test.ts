@@ -10,8 +10,22 @@ describe('checkAts', () => {
   it('passes a complete resume on everything but its length', () => expect(failed(RESUME)).toEqual(['length']))
 
   it('accepts 250 to 1,000 words', () => {
-    const words = (n: number) => failed(Array(n).fill('word').join(' ')).includes('length')
+    const words = (n: number) => failed(Array.from({ length: n }, (_, i) => `word${i}`).join(' ')).includes('length')
     expect([249, 250, 1000, 1001].map(words)).toEqual([true, false, false, true])
+  })
+
+  it('does not give a full score to bare headings and filler', () => {
+    const text = `Summary\nExperience\nEducation\nSkills\na@b.co\n+91 98765 43210\nlinkedin.com\n2024\nBuilt 5 projects\nLed 5 people\nCut 5%\n${'word '.repeat(250)}`
+    expect(failed(text)).toEqual(expect.arrayContaining(['summary', 'experience', 'education', 'verbs', 'length']))
+    expect(atsScore(checkAts(text))).toBeLessThan(60)
+  })
+
+  it('needs something under a section heading', () => {
+    expect(failed('Education\n\nSkills\nPython')).toContain('education')
+    expect(failed('Education\n\nSkills\nPython')).not.toContain('skills')
+    expect(failed('Work Experience\nInternships\nAcme, 2024')).not.toContain('experience')
+    expect(failed('Skills: Python, React, Docker, PostgreSQL')).not.toContain('skills')
+    expect(checkAts('Education').find((c) => c.id === 'education')?.tip).toContain('nothing under it')
   })
 
   it('does not take a range of years for a phone number', () => {
@@ -89,6 +103,10 @@ describe('adding to the text', () => {
 
   it('puts it below the name when there is no contact line', () => {
     expect(addContact('Asha Rao\n\nExperience', 'a@b.com')).toBe('Asha Rao\na@b.com\n\nExperience')
+  })
+
+  it('fills in an empty section instead of adding a second one', () => {
+    expect(addSection('Asha Rao\n\nEducation\n\nSkills\nPython', 'Education', 'B.Sc.')).toBe('Asha Rao\n\nEducation\nB.Sc.\n\nSkills\nPython')
   })
 
   it('places a section above another, matching heading capitals', () => {

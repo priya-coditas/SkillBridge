@@ -16,7 +16,7 @@ function split(all: Keyword[], text: string): { missing: Keyword[]; present: Key
 /** Keywords from a job description, required first, in the job's own wording. */
 export const jdKeywords = (jd: JdProfile, text: string) => split(
   jd.skills
-    .map((s) => ({ id: s.id, required: s.required, term: markSkills(s.evidence).find((p) => p.skill === s.id)?.text ?? resumeTerm(s.id) }))
+    .map((s) => ({ id: s.id, required: s.required, term: markSkills(s.evidence, 'job').find((p) => p.skill === s.id)?.text ?? resumeTerm(s.id) }))
     .sort((a, b) => Number(b.required) - Number(a.required)),
   text,
 )

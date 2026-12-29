@@ -22,6 +22,40 @@ describe('analyseJd', () => {
     expect(skills.find((s) => s.id === 'python')?.required).toBe(true)
   })
 
+  const split = (text: string) => {
+    const { skills } = analyseJd(text)
+    const pick = (required: boolean) => skills.filter((s) => s.required === required).map((s) => s.id).sort()
+    return { must: pick(true), nice: pick(false) }
+  }
+
+  it.each([
+    ['React is required, Docker is a plus.', ['react'], ['docker']],
+    ['React and TypeScript are required but Docker is a plus', ['react', 'typescript'], ['docker']],
+    ['Must have React, TypeScript, Docker is a plus', ['react', 'typescript'], ['docker']],
+    ['Required: React; nice to have: Docker, Python', ['react'], ['docker', 'python']],
+    ['React (required), Docker (nice to have)', ['react'], ['docker']],
+    ['Docker, Python and React are a plus', [], ['docker', 'python', 'react']],
+    ['Docker is not required but a plus', [], ['docker']],
+    ['No Docker experience required, but it is a plus', [], ['docker']],
+  ])('judges each part of "%s"', (text, must, nice) => expect(split(text)).toEqual({ must, nice }))
+
+  it('ends a nice to have list at the next section', () => {
+    expect(split('Nice to have:\nDocker\nAbout the role:\nYou will write Python every day.')).toEqual({ must: ['python'], nice: ['docker'] })
+    expect(split('Nice to have\nDocker\nYour role\nWrite Python')).toEqual({ must: ['python'], nice: ['docker'] })
+  })
+
+  it('does not end it at a label or at the benefits', () => {
+    expect(split('Nice to have:\nTools:\nDocker\nWhat we offer:\nPython training')).toEqual({ must: [], nice: ['docker', 'python'] })
+  })
+
+  it('leaves out skills the job rules out', () => {
+    expect(analyseJd('No Java experience needed. We do not use PHP.')).toMatchObject({ skills: [], unknown: [] })
+  })
+
+  it('keeps a skill the job wants people to learn', () => {
+    expect(split('You are eager to learn Python')).toEqual({ must: ['python'], nice: [] })
+  })
+
   it('counts mentions', () => {
     expect(analyseJd('Python. More Python. Python again.').skills[0]).toMatchObject({ id: 'python', mentions: 3 })
   })
@@ -33,6 +67,11 @@ describe('analyseJd', () => {
     ['Experience: 6 years', 6],
     ['We are a company with 25 years of experience.', null],
     ['Our 10 years of experience help you grow. You have 4 years of experience.', 4],
+    ['Minimum five years of experience in Java', 5],
+    ['3-5 yrs exp in React', 3],
+    ['Three to five years of experience', 3],
+    ['Exp: 4+ yrs', 4],
+    ['We are a company with ten years of experience.', null],
     ['No number given', null],
   ])('years asked in "%s"', (text, years) => expect(analyseJd(text).minYears).toBe(years))
 

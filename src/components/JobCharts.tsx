@@ -86,7 +86,7 @@ export function MentionBars({ skills, have, compare }: { skills: JdSkill[]; have
       </ul>
       <div aria-live="polite" className="mt-3 rounded-xl bg-surface p-3 text-sm">
         <p className="font-semibold">{skillName(current.id)}<span className="font-normal text-muted"> · {current.required ? 'required' : 'nice to have'} · named {times(current.mentions)}</span></p>
-        <p className="mt-1.5 break-words text-muted">“…{markSkills(current.evidence).map((p, i) => (p.skill === current.id ? <mark key={i} className="rounded bg-accent/20 px-0.5 font-semibold text-ink">{p.text}</mark> : p.text))}…”</p>
+        <p className="mt-1.5 break-words text-muted">“…{markSkills(current.evidence, 'job').map((p, i) => (p.skill === current.id ? <mark key={i} className="rounded bg-accent/20 px-0.5 font-semibold text-ink">{p.text}</mark> : p.text))}…”</p>
       </div>
     </>
   )

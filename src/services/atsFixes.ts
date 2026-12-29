@@ -1,6 +1,6 @@
 // Changes that make a resume easier for an ATS to read. They only reuse what is already in the text
 // or what the person types in. Nothing here invents experience, numbers or dates.
-import { checkAts, METRIC, PHONE, VERBS } from './atsService'
+import { checkAts, findSection, METRIC, PHONE, VERBS } from './atsService'
 import { markSkills, skillName } from './careerService'
 import { BULLET, isSectionHeading } from './resumeFormat'
 
@@ -24,9 +24,14 @@ function rename(text: string, id: string): string | null {
   return lines.join('\n')
 }
 
-/** Puts a section above the first one matching `above`, or at the end. */
+/** Puts a section above the first one matching `above`, or at the end. A heading that is there with nothing under it is filled in instead. */
 export function addSection(text: string, heading: string, body: string, above?: RegExp): string {
   const lines = text.trimEnd().split('\n')
+  const there = findSection(text, heading.toLowerCase())
+  if (there.line >= 0 && !there.filled) {
+    lines.splice(there.line + 1, 0, body.trim())
+    return lines.join('\n')
+  }
   const caps = lines.filter(isSectionHeading)
   const name = caps.length && caps.every((l) => l === l.toUpperCase()) ? heading.toUpperCase() : heading
   let at = above ? lines.findIndex((l) => isSectionHeading(l) && above.test(bare(l))) : lines.length
